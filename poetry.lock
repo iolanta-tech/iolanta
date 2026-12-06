@@ -2489,14 +2489,14 @@ files = [
 
 [[package]]
 name = "mkdocs-typer2"
-version = "0.4.1"
+version = "0.4.2"
 description = "Typer CLI docs for MkDocs (optional) and Zensical via Python-Markdown"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "mkdocs_typer2-0.4.1-py3-none-any.whl", hash = "sha256:9ecde0c020ffdf5cffd7cef3cc65906b38caaa3887c0f3b5ffbeb73b7887b34c"},
-    {file = "mkdocs_typer2-0.4.1.tar.gz", hash = "sha256:b00a68d71c8b6f9efc75005619fe1da2036ea3c24b67b9978086d69389247ada"},
+    {file = "mkdocs_typer2-0.4.2-py3-none-any.whl", hash = "sha256:505981f32d0aca740daa882da862c635a17fce9160a11a41a5906a190d6157f7"},
+    {file = "mkdocs_typer2-0.4.2.tar.gz", hash = "sha256:e14683769c25f62131db217d9bfaf45d91bcc40951b3d455b0f33449047fe33e"},
 ]
 
 [package.dependencies]
