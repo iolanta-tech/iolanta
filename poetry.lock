@@ -2833,14 +2833,14 @@ files = [
 
 [[package]]
 name = "nanopub"
-version = "2.2.2"
+version = "2.3.0"
 description = "Python client for Nanopublications"
 optional = false
 python-versions = "<4.0.0,>=3.12.0"
 groups = ["main"]
 files = [
-    {file = "nanopub-2.2.2-py3-none-any.whl", hash = "sha256:6bfdf46de17f4b8c92427323feec0cf92d9923f98200800aed475c1fb7b445de"},
-    {file = "nanopub-2.2.2.tar.gz", hash = "sha256:086e9b49fe24bfc67bedaf108a74008f6e50a9af9ad66b6364250f00cfbdd30e"},
+    {file = "nanopub-2.3.0-py3-none-any.whl", hash = "sha256:61830bae0fc24eff1242cef323b8f5c7ad6be14a30fb2823e0ec498dfea37c15"},
+    {file = "nanopub-2.3.0.tar.gz", hash = "sha256:97a3c3a0b6ab4997e5d0886288c5430a0b6aeba197767186c437da0eef422dcd"},
 ]
 
 [package.dependencies]
