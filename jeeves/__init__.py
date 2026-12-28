@@ -134,7 +134,7 @@ def _load_example_graph(path: Path) -> frozenset:
 
 
 def verify_rdf_examples(
-    directory: Path = Path("docs/blog/2026-03-15-more-rdf-mappings"),
+    directory: Path = Path("docs/notes/more-rdf-mappings"),
 ):
     """Verify that all RDF example files in a directory yield the same triples."""
     example_files = sorted(
@@ -218,7 +218,7 @@ def _dump_iolanta_output(
 
 _REPO_ROOT = project_directory.parent
 _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR = (
-    _REPO_ROOT / "docs/blog/remote-contexts-considered-harmful"
+    _REPO_ROOT / "docs/notes/remote-contexts-considered-harmful"
 )
 _ROADMAP_MERMAID = "https://iolanta.tech/roadmap/datatypes/mermaid"
 
@@ -260,8 +260,8 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _ROADMAP_MERMAID,
     ),
     DocsMermaidArtifact(
-        _REPO_ROOT / "docs/blog/2026-03-15-more-rdf-mappings/example.ttl",
-        _REPO_ROOT / "docs/blog/2026-03-15-more-rdf-mappings/example.mmd",
+        _REPO_ROOT / "docs/notes/more-rdf-mappings/example.ttl",
+        _REPO_ROOT / "docs/notes/more-rdf-mappings/example.mmd",
     ),
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/blog/knowledge-graph-assignment/facet.yamlld",
@@ -288,8 +288,8 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _REPO_ROOT / "docs/blog/knowledge-graph-assignment/mermaid.mmd",
     ),
     DocsMermaidArtifact(
-        _REPO_ROOT / "docs/howto/nanopublish/yaml-ld.yamlld",
-        _REPO_ROOT / "docs/howto/nanopublish/yaml-ld.mmd",
+        _REPO_ROOT / "docs/notes/nanopublish/yaml-ld.yamlld",
+        _REPO_ROOT / "docs/notes/nanopublish/yaml-ld.mmd",
     ),
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/mermaid/example.yamlld",
