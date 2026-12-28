@@ -18,4 +18,4 @@ rdfs:comment: >
 iolanta:hasDefaultFacet: pkg:pypi/iolanta#title
 ---
 
-{{ URIRef("https://iolanta.tech/datatypes/fallback-title") | as('mkdocs-material') }} 
+{{ datatype("https://iolanta.tech/datatypes/fallback-title") }} 
