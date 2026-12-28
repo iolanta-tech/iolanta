@@ -1233,7 +1233,7 @@
 
 <tr>
 <td>∈ Instance Of</td>
-<td><code><a href="https://iolanta.tech/OutputDatatype">https://iolanta.tech/OutputDatatype</a></code></td>
+<td><code><a href="https://iolanta.tech/OutputDatatype">OutputDatatype</a></code></td>
 </tr>
 
 
@@ -1245,7 +1245,7 @@
 </tbody>
 </table>
 
-<p>Mermaid diagram of every triple in the loaded graph without external label lookups or collapsing annotation triples into node text.</p>
+<p>Mermaid diagram of every triple in the loaded graph. Uses only data from that graph — no external label lookups, no collapsing of <code>rdfs:label</code> into node text. Literals show lexical values with datatype and language icons; URI nodes show bare identifiers; blank nodes show a ⬜ prefix and their identifier; annotation triples such as <code>rdfs:label</code> and <code>iolanta:icon</code> appear as ordinary edges.</p>
 <h2 id="example">Example</h2>
 <div class="highlight"><pre><span></span><code>iolanta<span class="w"> </span>path/to/document.yamlld<span class="w"> </span>--as<span class="w"> </span>mermaid/rdf
 </code></pre></div>

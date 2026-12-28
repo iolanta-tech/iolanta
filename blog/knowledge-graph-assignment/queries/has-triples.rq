@@ -1,0 +1,3 @@
+ASK WHERE {
+  GRAPH <sparqld:docs/blog/knowledge-graph-assignment/facet.yamlld> { ?s ?p ?o }
+}

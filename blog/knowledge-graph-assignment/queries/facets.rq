@@ -1,0 +1,8 @@
+PREFIX iolanta: <https://iolanta.tech/>
+
+SELECT ?facet (CONCAT("`", STR(?query), "`") AS ?match) WHERE {
+  ?facet
+    iolanta:matches ?query ;
+    iolanta:outputs <https://iolanta.tech/datatypes/mermaid> .
+}
+ORDER BY ?query

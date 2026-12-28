@@ -2395,6 +2395,10 @@
 
 
 <h1 id="render-mermaid-diagram-in-mkdocs-using-asmermaid-filter">Render Mermaid diagram in MkDocs using <code>…|as('mermaid')</code> filter</h1>
+<div class="admonition warning">
+<p class="admonition-title">Superseded on December 28, 2026</p>
+<p>This site no longer renders diagrams through Iolanta during the MkDocs build, so the <code>as</code> filter is not available in its pages. Pages include <code>.mmd</code> files that the <code>iolanta</code> command generates; see <a href="/roadmap/#in-mkdocs">how to include a roadmap</a> for an example. The filter remains available in <a href="/reference/render-template-macros-and-variables/"><code>iolanta --render-template</code></a>.</p>
+</div>
 <h2 id="context">Context</h2>
 <p>We have a YAML-LD file, called <code>yaml-ld.yamlld</code>, in our Mkdocs directory. We need to render it as a Mermaid diagram and insert into a page using <code>mkdocs-macros-plugin</code>. What syntax should we use?</p>
 <h3 id="customization">Customization</h3>
@@ -2465,20 +2469,20 @@
 <pre class="mermaid"><code>graph LR
   https___json_ld_github_io_yaml_ld_spec("YAML-LD")
   click https___json_ld_github_io_yaml_ld_spec "https://json-ld.github.io/yaml-ld/spec/"
-  https___w3id_org_fair_fip_terms_Knowledge_representation_language("Knowledge Representation Language")
-  click https___w3id_org_fair_fip_terms_Knowledge_representation_language "https://w3id.org/fair/fip/terms/Knowledge-representation-language"
   Literal_5cc294277266[["A set of conventions built on top of YAML, which outlines how to serialize
   Linked Data as YAML based on JSON-LD syntax, semantics, and APIs.
   "]]
-  https___json_ld_github_io_yaml_ld_spec --- Edge_4d5e0cf0ff5b(["∈ type"])--&gt; https___w3id_org_fair_fip_terms_Knowledge_representation_language
-  click Edge_4d5e0cf0ff5b "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+  https___w3id_org_fair_fip_terms_Knowledge_representation_language("Knowledge representation language")
+  click https___w3id_org_fair_fip_terms_Knowledge_representation_language "https://w3id.org/fair/fip/terms/Knowledge-representation-language"
   https___json_ld_github_io_yaml_ld_spec --- Edge_657f943e6831(["Description"])--&gt; Literal_5cc294277266
   click Edge_657f943e6831 "http://purl.org/dc/terms/description"
+  https___json_ld_github_io_yaml_ld_spec --- Edge_4d5e0cf0ff5b(["∈ type"])--&gt; https___w3id_org_fair_fip_terms_Knowledge_representation_language
+  click Edge_4d5e0cf0ff5b "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
   classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
   classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
   classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
   classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  class Edge_4d5e0cf0ff5b,Edge_657f943e6831 predicate
+  class Edge_657f943e6831,Edge_4d5e0cf0ff5b predicate
 </code></pre>
 <script type="application/ld+json">
 []

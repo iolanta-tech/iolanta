@@ -1347,19 +1347,21 @@
 
 <tr>
 <td>∈ Instance Of</td>
-<td><code><a href="http://www.w3.org/2002/07/owl#Class">Class</a></code>, <code><a href="https://iolanta.tech/OutputDatatype">https://iolanta.tech/OutputDatatype</a></code></td>
+<td><code><a href="https://iolanta.tech/OutputDatatype">OutputDatatype</a></code></td>
 </tr>
 
 
 <tr>
 <td>⊊ Subclass Of</td>
-<td><code><a href="http://www.w3.org/2000/01/rdf-schema#Datatype">Datatype</a></code>, <code><a href="http://www.w3.org/2001/XMLSchema#string">string</a></code></td>
+<td><code><a href="http://www.w3.org/2001/XMLSchema#string">string</a></code></td>
 </tr>
 
 </tbody>
 </table>
 
-<p>Newline-delimited JSON output format. One JSON object per line, terminated by \n.</p>
+<p><a href="https://jsonlines.org/">JSON Lines</a> (newline-delimited JSON) output format. One JSON object per line, terminated by <code>\n</code>. Suitable for streaming pipelines: each line is independently parseable, and consumers can process output incrementally (e.g. piping through <code>jq -c .</code>).
+Used by <code>iolanta --search "&lt;notion&gt;" --as jsonl</code>, which fans out to four linked-data search APIs (Wikidata Reconciliation, DBpedia Lookup, Nanopublications Lucene SAIL, and LOV term search) and emits one candidate URI per line.
+Each line carries the fields <code>uri</code>, <code>source</code>, <code>title</code>, <code>description</code>, <code>score</code>, and <code>types</code>. The <code>score</code> field is <strong>per-source</strong>, not cross-source: Wikidata reconciliation returns floats in [0, 1], the Nanopublications Lucene endpoint returns arbitrary positive floats, LOV uses its own scale, and DBpedia returns <code>null</code>. Compare scores within a single <code>source</code> value, never across.</p>
 <script type="application/ld+json">
 [
   {

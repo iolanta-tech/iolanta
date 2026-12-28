@@ -1,0 +1,29 @@
+graph LR
+  https___example_org_alice("Alice")
+  click https___example_org_alice "https://example.org/alice"
+  https___example_org_acme("ACME Corp")
+  click https___example_org_acme "https://example.org/acme"
+  https___schema_org_Person("Person")
+  click https___schema_org_Person "https://schema.org/Person"
+  Literal_58cc6d78674e[["📅 1990-05-14"]]
+  https___schema_org_Organization("Organization")
+  click https___schema_org_Organization "https://schema.org/Organization"
+  https___example_org_bob("Bob")
+  click https___example_org_bob "https://example.org/bob"
+  https___example_org_alice --- Edge_9c57a8625816(["affiliation"])--> https___example_org_acme
+  click Edge_9c57a8625816 "https://schema.org/affiliation"
+  https___example_org_alice --- Edge_9ff3d2b6fb3f(["∈ type"])--> https___schema_org_Person
+  click Edge_9ff3d2b6fb3f "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+  https___example_org_alice --- Edge_fba0e591efa5(["birthDate"])--> Literal_58cc6d78674e
+  click Edge_fba0e591efa5 "https://schema.org/birthDate"
+  https___example_org_acme --- Edge_7694d8460813(["∈ type"])--> https___schema_org_Organization
+  click Edge_7694d8460813 "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+  https___example_org_bob --- Edge_4f42f6ad4728(["∈ type"])--> https___schema_org_Person
+  click Edge_4f42f6ad4728 "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+  https___example_org_alice --- Edge_e07195c8f4e7(["knows"])--> https___example_org_bob
+  click Edge_e07195c8f4e7 "https://schema.org/knows"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_9c57a8625816,Edge_9ff3d2b6fb3f,Edge_fba0e591efa5,Edge_7694d8460813,Edge_4f42f6ad4728,Edge_e07195c8f4e7 predicate
