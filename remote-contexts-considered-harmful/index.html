@@ -1,0 +1,834 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Remote JSON-LD contexts make document meaning depend on mutable network resources">
+      
+      
+      
+        <link rel="canonical" href="https://iolanta.tech/remote-contexts-considered-harmful/">
+      
+      
+        <link rel="prev" href="../ontology-in-a-coding-harness/">
+      
+      
+        <link rel="next" href="../second-opinion-cost/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Remote contexts considered harmful - Iolanta</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#remote-contexts-considered-harmful-april-19-2026" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Iolanta" class="md-header__button md-logo" aria-label="Iolanta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Iolanta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Remote contexts considered harmful
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/iolanta-tech" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    iolanta-tech
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Iolanta" class="md-nav__button md-logo" aria-label="Iolanta" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Iolanta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/iolanta-tech" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    iolanta-tech
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../semantic-backbones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantic backbones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ontology-in-a-coding-harness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An ontology inside a coding harness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote contexts considered harmful
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Remote contexts considered harmful
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-could-go-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What could go wrong?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-protected-can-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What @protected can do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-this-went" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where this went
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../second-opinion-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What does a second opinion cost?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projects
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-could-go-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What could go wrong?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-protected-can-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What @protected can do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-this-went" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where this went
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+  
+    <a href="https://github.com/iolanta-tech/iolanta/edit/master/docs/remote-contexts-considered-harmful/index.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="remote-contexts-considered-harmful-april-19-2026">Remote <code>@context</code>s considered harmful <small>April 19, 2026</small></h1>
+<h2 id="problem">Problem</h2>
+<p>A JSON-LD document with a remote context does not fully define its own meaning. Its semantics depend on bytes fetched later from another URL.</p>
+<p>The front page of <a href="https://json-ld.org/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span> <code>json-ld.org</code></a> presents us with an example statement about John Lennon, a famous British rock musician. For the sake of brevity and readability, let's rewrite this example in <a href="https://www.w3.org/TR/yaml-ld-10/">YAML-LD</a> and render it as a graph.</p>
+<div class="grid">
+<div>
+<div class="highlight"><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/person.jsonld</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
+<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
+<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
+<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</div>
+<div>
+<pre class="mermaid"><code>graph LR
+  http___dbpedia_org_resource_John_Lennon("John Lennon")
+  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
+  click Edge_9257fc1d9793 "http://schema.org/birthDate"
+  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_dc81cc5be03d "http://schema.org/spouse"
+  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
+</code></pre>
+</div>
+</div>
+<p>The machine responsible for rendering the graph was able to discern that the <code>born:</code> property maps to machine-readable <a href="http://schema.org/birthDate"><code>http://schema.org/birthDate</code></a>. That was possible thanks to the remote context that we referenced from <a href="https://json-ld.org/contexts/person.jsonld">https://json-ld.org/contexts/person.jsonld</a>, here is the relevant excerpt:</p>
+<div class="highlight"><span class="filename">person.jsonld</span><pre><span></span><code><span class="err">…</span>
+<span class="w">      </span><span class="nt">&quot;born&quot;</span><span class="p">:</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/birthDate&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="err">…</span>
+</code></pre></div>
+<h2 id="what-could-go-wrong">What could go wrong?</h2>
+<p>What if the <strong>same</strong> context URL — <code>https://json-ld.org/contexts/person.jsonld</code> — returns <strong>different</strong> JSON than authors and readers expect? Nothing in <em>your</em> repository needs to change; only the bytes served at that URL change.</p>
+<p>For instance, <a href="https://json-ld.org">json-ld.org</a> has been hacked, and now it returns a hostile response which keeps the same keys yet remaps <code>born</code> → <code>schema:deathDate</code> and <code>spouse</code> → <code>schema:parent</code>.</p>
+<p>This would alter the meaning of the document about John Lennon:</p>
+<div class="grid">
+<div>
+<div class="highlight"><span class="filename">Spoofed person.jsonld (excerpt)</span><pre><span></span><code><span class="err">…</span>
+<span class="w">    </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/deathDate&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="err">…</span>
+<span class="w">    </span><span class="nt">&quot;spouse&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/parent&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;@id&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="err">…</span>
+</code></pre></div>
+</div>
+<div>
+<pre class="mermaid"><code>graph LR
+  http___dbpedia_org_resource_John_Lennon("John Lennon")
+  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  http___dbpedia_org_resource_John_Lennon --- Edge_038343392367(["parent"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_038343392367 "http://schema.org/parent"
+  http___dbpedia_org_resource_John_Lennon --- Edge_987e5ca265cd(["parent"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_987e5ca265cd "http://schema.org/parent"
+  http___dbpedia_org_resource_John_Lennon --- Edge_b874d06e2ae5(["deathDate"])--&gt; Literal_4649fa93775b
+  click Edge_b874d06e2ae5 "http://schema.org/deathDate"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_038343392367,Edge_987e5ca265cd,Edge_b874d06e2ae5 predicate
+</code></pre>
+</div>
+</div>
+<p><a href="https://www.w3.org/TR/json-ld11/#security">JSON-LD 1.1 specification § Security Considerations</a> warns:</p>
+<blockquote>
+<p>JSON-LD contexts that are loaded from the Web over non-secure connections, such as
+HTTP, run the risk of being altered by an attacker such that they may modify the
+JSON-LD active context in a way that could compromise security.</p>
+</blockquote>
+<h2 id="risks">Risks</h2>
+<p>An attack is only one of the ways to get there.</p>
+<ul>
+<li><strong>The context changes.</strong> Nobody has to be malicious. A maintainer can revise a term, publish an incompatible version at the same URL, or make a mistake. Old documents keep pointing at that URL and now mean something else.</li>
+<li><strong>The context is spoofed.</strong> The URL answers, but with an attacker's content, after <a href="https://www.first.org/global/sigs/dns/stakeholder-advice/cache-poisoning">DNS cache poisoning</a>, <a href="https://www.icann.org/en/icann-acronyms-and-terms/domain-name-registration-hijacking-en">domain hijacking</a>, or a <a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover">subdomain takeover</a>. Attacker-controlled contexts have already led to a <a href="https://github.com/mastodon/mastodon/security/advisories/GHSA-3fjr-858r-92rw">vulnerability in Mastodon</a>.</li>
+<li><strong>The context cannot be reached.</strong> The server may be gone, or the client may be offline on purpose. Without the context, the terms it defines cannot be expanded.</li>
+<li><strong>The request reveals something.</strong> Each fetch tells the publisher of the context that somebody is processing a document, and when.</li>
+<li><strong>The server is overloaded.</strong> Millions of documents can share one context URL, and every processor may ask for it.</li>
+</ul>
+<h2 id="what-protected-can-do">What <code>@protected</code> can do</h2>
+<p>JSON-LD 1.1 has one defence built in: a context can mark its terms as <a href="https://www.w3.org/TR/json-ld11/#protected-term-definitions"><code>@protected</code></a>, so that later contexts cannot redefine them. Here <code>born</code> and <code>spouse</code> are protected before the spoofed context is loaded, and the processor rejects the document:</p>
+<div class="grid">
+<div>
+<div class="highlight"><span class="filename">john-lennon-protected.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">born</span><span class="p">:</span>
+<span class="w">      </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/birthDate</span>
+<span class="w">      </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xsd:date</span>
+<span class="w">      </span><span class="s">&quot;@protected&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">spouse</span><span class="p">:</span>
+<span class="w">      </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/spouse</span>
+<span class="w">      </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;@id&quot;</span>
+<span class="w">      </span><span class="s">&quot;@protected&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
+<span class="w">    </span><span class="nt">xsd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://www.w3.org/2001/XMLSchema#</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">person-spoofed.jsonld</span><span class="w">  </span><span class="c1"># Spoofed, https://json-ld.org/contexts/person.jsonld was here originally</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
+<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
+<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
+<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</div>
+<div>
+<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
+│ (&#39;Invalid JSON-LD syntax; tried to redefine a protected term.&#39;,) Type:       │
+│ jsonld.SyntaxError Code: protected term redefinition Details: {&#39;context&#39;:    │
+│ {&#39;Person&#39;: &#39;http://xmlns.com/foaf/0.1/Person&#39;, &#39;xsd&#39;:                        │
+│ &#39;http://www.w3.org/2001/XMLSchema#&#39;, &#39;name&#39;:                                 │
+…
+</code></pre></div>
+</div>
+</div>
+<p>This helps less than it seems to:</p>
+<ul>
+<li>The terms have to be defined inline first, which removes much of the reason to load them remotely.</li>
+<li>Only those terms are protected. A term resolved through <code>@vocab</code> is not.</li>
+<li>A property-scoped context can still override a protected term.</li>
+<li>Nothing checks the remote context itself.</li>
+</ul>
+<h2 id="where-this-went">Where this went</h2>
+<p>This note used to compare eight remedies. The <a href="https://www.w3.org/groups/wg/json-ld/">JSON-LD Working Group</a> has since taken up the subject, and I work on it there. As of December 28, 2026:</p>
+<p><strong>Already in the draft of <a href="https://w3c.github.io/json-ld-bp/">JSON-LD Best Practices</a></strong></p>
+<ul>
+<li><a href="https://w3c.github.io/json-ld-bp/#vetted-contexts">Use vetted contexts</a>: resolve only approved contexts, from local copies. In Python, PyLD has <a href="https://digitalbazaar.github.io/pyld/reference/document-loaders/frozen/"><code>FrozenDocumentLoader</code></a> for this.</li>
+<li><a href="https://w3c.github.io/json-ld-bp/#cache-context">Cache contexts</a>, and keep the cache when the process restarts.</li>
+</ul>
+<p><strong>Under discussion</strong></p>
+<ul>
+<li><a href="https://github.com/w3c/json-ld-bp/pull/102">When to put the context inline</a>, and when to refer to a shared one or to your own.</li>
+<li>How a document can say which context it expects, by its hash: in <a href="https://github.com/w3c/json-ld-bp/issues/80">an <code>@sri</code> keyword</a>, in the <a href="https://github.com/w3c/json-ld-bp/issues/82"><code>#fragment</code></a> or the <a href="https://github.com/w3c/json-ld-bp/issues/96"><code>?query</code></a> of the context URL, or in <a href="https://github.com/w3c/json-ld-bp/issues/83">the address itself</a>.</li>
+<li>Whether <a href="https://github.com/w3c/json-ld-bp/issues/95">the server should check that hash</a> too.</li>
+<li>How a context can <a href="https://github.com/w3c/json-ld-bp/issues/98">describe itself</a>: its version, publisher and origin.</li>
+</ul>
+<p>The draft says "referenced context" where I say "remote context". A context URL is first of all a name, and the network is only one of the ways to look it up.</p>
+<script type="application/ld+json">
+[]
+</script>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2026 iolanta.tech
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes", "content.code.annotate", "content.action.edit", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
