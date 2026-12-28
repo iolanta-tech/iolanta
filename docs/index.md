@@ -7,12 +7,12 @@ hide: [toc]
 
 I am Anatoly Scherbakov. My personal site and CV are at [yeti.sh](https://yeti.sh).
 
-This site is my lab, and a hub for my projects, around:
+This site is my lab, and a hub for my [projects](/projects/), around:
 
 * agency,
-* [knowledge graphs](/shared-meaning/),
-* [decision making](/decisions/),
-* and related stuff, like [Linked Data tools](/linked-data/) and [evidence](/evidence/).
+* knowledge graphs,
+* decision making,
+* and related stuff.
 
 ## Why Iolanta?
 
