@@ -532,14 +532,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../second-opinion-cost/" class="md-nav__link">
+      <a href="../rational-decisions/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    What does a second opinion cost?
+    Make decisions rationally
   
 
     
@@ -560,14 +560,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../rational-decisions/" class="md-nav__link">
+      <a href="../second-opinion-cost/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Make decisions rationally
+    What does a second opinion cost?
   
 
     
@@ -1587,6 +1587,7 @@ leading you to further information about the concepts involved.</p>
 </div>
 <p>Shall we consider this nanopublication fit for the world? I guess so.</p>
 <h2 id="publish"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m13.13 22.19-1.63-3.83c1.57-.58 3.04-1.36 4.4-2.27zM5.64 12.5l-3.83-1.63 6.1-2.77C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39S16.66.269 11 5.93c-2.19 2.19-3.5 4.6-4.35 6.71-.28.75-.09 1.57.46 2.13l2.13 2.12c.55.56 1.37.74 2.12.46A19.1 19.1 0 0 0 18.07 13c5.66-5.66 3.54-10.61 3.54-10.61m-7.07 7.07c-.78-.78-.78-2.05 0-2.83s2.05-.78 2.83 0c.77.78.78 2.05 0 2.83s-2.05.78-2.83 0m-5.66 7.07-1.41-1.41zM6.24 22l3.64-3.64c-.34-.09-.67-.24-.97-.45L4.83 22zM2 22h1.41l4.77-4.76-1.42-1.41L2 20.59zm0-2.83 4.09-4.08c-.21-.3-.36-.62-.45-.97L2 17.76z"/></svg></span> Publish!</h2>
+<p>Try the test server first:</p>
 <p><div class="highlight"><pre><span></span><code>np<span class="w"> </span>publish<span class="w"> </span>--test<span class="w"> </span>np.yaml-ld.jsonld
 </code></pre></div>
 ⇒</p>
@@ -1597,16 +1598,19 @@ leading you to further information about the concepts involved.</p>
 <p class="admonition-title">Profile setup</p>
 <p>If you haven't yet set up your profile, you will be prompted to do so. Follow the recommendations given by the tool.</p>
 </div>
-<p>You can see your nanopub <a href="https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs">published</a> now!</p>
+<p>You can see your nanopub <a href="https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs">on the test server</a> now!</p>
 <p><a href="https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs"><img alt="" src="published.png" /></a></p>
 <p>You can also view it with Iolanta.</p>
 <div class="highlight"><pre><span></span><code>iolanta<span class="w"> </span>https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs
 </code></pre></div>
 <p><img alt="" src="/screenshots/w3id.org.np.raano3u0lc56gbyhz5mzd440460c88qfiz8ctfp58nvvs.svg" /></p>
+<p>When you are happy with it, publish it for real, without <code>--test</code>:</p>
+<div class="highlight"><pre><span></span><code>np<span class="w"> </span>publish<span class="w"> </span>np.yaml-ld.jsonld
+</code></pre></div>
 <h2 id="conclusion"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 9c-1.31 0-2.42.83-2.83 2H2v2h15.17c.41 1.17 1.52 2 2.83 2a3 3 0 0 0 3-3 3 3 0 0 0-3-3"/></svg></span> Conclusion</h2>
 <p>Iolanta helps visualize the nanopublication which you are writing, it helps confirm that the URLs you use are indeed resolving to Linked Data, thus connecting your new nanopublication to the existing body of semantically expressed knowledge.</p>
 <p>This way, Iolanta might help avoid mistakes and make your nanopublication more readable.</p>
-<p>YAML-LD, which we used for examples in this tutorial, provices a concise and human friendly syntax for writing Knowledge Graphs.</p>
+<p>YAML-LD, which we used for examples in this tutorial, provides a concise and human friendly syntax for writing Knowledge Graphs.</p>
 <p>I hope these tools will help you in your nanopublication journey.</p>
 <script type="application/ld+json">
 []

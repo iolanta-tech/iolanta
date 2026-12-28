@@ -532,14 +532,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../second-opinion-cost/" class="md-nav__link">
+      <a href="../rational-decisions/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    What does a second opinion cost?
+    Make decisions rationally
   
 
     
@@ -560,14 +560,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../rational-decisions/" class="md-nav__link">
+      <a href="../second-opinion-cost/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Make decisions rationally
+    What does a second opinion cost?
   
 
     
@@ -1498,6 +1498,662 @@
   
 
 
+<h1 id="remote-contexts-considered-harmful-april-19-2026">Remote <code>@context</code>s considered harmful <small>April 19, 2026</small></h1>
+<h2 id="problem">Problem</h2>
+<p>A JSON-LD document with a remote context does not fully define its own meaning. Its semantics depend on bytes fetched later from another URL.</p>
+<p>The front page of <a href="https://json-ld.org/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span> <code>json-ld.org</code></a> presents us with an example statement about John Lennon, a famous British rock musician. For the sake of brevity and readability, let's rewrite this example in <a href="https://www.w3.org/TR/yaml-ld-10/">YAML-LD</a> and render it as a graph.</p>
+<div class="grid">
+<div>
+<div class="highlight"><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/person.jsonld</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
+<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
+<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
+<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</div>
+<div>
+<pre class="mermaid"><code>graph LR
+  http___dbpedia_org_resource_John_Lennon("John Lennon")
+  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
+  click Edge_9257fc1d9793 "http://schema.org/birthDate"
+  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_dc81cc5be03d "http://schema.org/spouse"
+  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
+</code></pre>
+</div>
+</div>
+<p>The machine responsible for rendering the graph was able to discern that the <code>born:</code> property maps to machine-readable <a href="http://schema.org/birthDate"><code>http://schema.org/birthDate</code></a>. That was possible thanks to the remote context that we referenced from <a href="https://json-ld.org/contexts/person.jsonld">https://json-ld.org/contexts/person.jsonld</a>, here is the relevant excerpt:</p>
+<div class="highlight"><span class="filename">person.jsonld</span><pre><span></span><code><span class="err">…</span>
+<span class="w">      </span><span class="nt">&quot;born&quot;</span><span class="p">:</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/birthDate&quot;</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="err">…</span>
+</code></pre></div>
+<h2 id="what-could-go-wrong">What could go wrong?</h2>
+<p>What if the <strong>same</strong> context URL — <code>https://json-ld.org/contexts/person.jsonld</code> — returns <strong>different</strong> JSON than authors and readers expect? Nothing in <em>your</em> repository needs to change; only the bytes served at that URL change.</p>
+<p>For instance, <a href="https://json-ld.org">json-ld.org</a> has been hacked, and now it returns a hostile response which keeps the same keys yet remaps <code>born</code> → <code>schema:deathDate</code> and <code>spouse</code> → <code>schema:parent</code>.</p>
+<p>This would alter the meaning of the document about John Lennon:</p>
+<div class="grid">
+<div>
+<div class="highlight"><span class="filename">Spoofed person.jsonld (excerpt)</span><pre><span></span><code><span class="err">…</span>
+<span class="w">    </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/deathDate&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="err">…</span>
+<span class="w">    </span><span class="nt">&quot;spouse&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/parent&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;@id&quot;</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="err">…</span>
+</code></pre></div>
+</div>
+<div>
+<pre class="mermaid"><code>graph LR
+  http___dbpedia_org_resource_John_Lennon("John Lennon")
+  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  http___dbpedia_org_resource_John_Lennon --- Edge_038343392367(["parent"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_038343392367 "http://schema.org/parent"
+  http___dbpedia_org_resource_John_Lennon --- Edge_987e5ca265cd(["parent"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_987e5ca265cd "http://schema.org/parent"
+  http___dbpedia_org_resource_John_Lennon --- Edge_b874d06e2ae5(["deathDate"])--&gt; Literal_4649fa93775b
+  click Edge_b874d06e2ae5 "http://schema.org/deathDate"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_038343392367,Edge_987e5ca265cd,Edge_b874d06e2ae5 predicate
+</code></pre>
+</div>
+</div>
+<p><a href="https://www.w3.org/TR/json-ld11/#security">JSON-LD 1.1 specification § Security Considerations</a> warns:</p>
+<blockquote>
+<p>JSON-LD contexts that are loaded from the Web over non-secure connections, such as
+HTTP, run the risk of being altered by an attacker such that they may modify the
+JSON-LD active context in a way that could compromise security.</p>
+</blockquote>
+<p>Being hacked is not the only risk associated with remote contexts.</p>
+<h2 id="risks">Risks</h2>
+<div class="grid cards">
+<ul>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg></span> <strong>Context Changed</strong></p>
+<hr />
+<p>The context publisher does not need to be malicious for old documents to change meaning. A maintainer can revise a term mapping, publish an incompatible new version at the same URL, or make an ordinary mistake while editing the context. Existing documents keep pointing at the same URL, but now expand to different IRIs than they did when they were written.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.06 13c-1.86 0-3.42 1.33-3.82 3.1-.95-.41-1.82-.3-2.48-.01C10.35 14.31 8.79 13 6.94 13 4.77 13 3 14.79 3 17s1.77 4 3.94 4c2.06 0 3.74-1.62 3.9-3.68.34-.24 1.23-.69 2.32.02.18 2.05 1.84 3.66 3.9 3.66 2.17 0 3.94-1.79 3.94-4s-1.77-4-3.94-4M6.94 19.86c-1.56 0-2.81-1.28-2.81-2.86s1.26-2.86 2.81-2.86c1.56 0 2.81 1.28 2.81 2.86s-1.25 2.86-2.81 2.86m10.12 0c-1.56 0-2.81-1.28-2.81-2.86s1.25-2.86 2.81-2.86 2.82 1.28 2.82 2.86-1.27 2.86-2.82 2.86M22 10.5H2V12h20zm-6.47-7.87c-.22-.49-.78-.75-1.31-.58L12 2.79l-2.23-.74-.05-.01c-.53-.15-1.09.13-1.29.64L6 9h12l-2.44-6.32z"/></svg></span> <strong>Context Spoofed</strong></p>
+<hr />
+<p>The context URL resolves, but returns attacker-controlled content instead of the legitimate context. This can happen through fairly ordinary failures of Internet infrastructure and ownership:</p>
+<ul>
+<li><a href="https://www.first.org/global/sigs/dns/stakeholder-advice/cache-poisoning">DNS spoofing or cache poisoning</a></li>
+<li><a href="https://www.icann.org/en/icann-acronyms-and-terms/domain-name-registration-hijacking-en">Domain name hijacking</a></li>
+<li><a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover">Abandoned infrastructure or expired delegated domains leading to takeover</a></li>
+<li><a href="https://www.wipo.int/pressroom/en/prdocs/1999/wipo_pr_1999_170.html">Cybersquatting</a></li>
+</ul>
+<p>ActivityPub implementations resolve JSON-LD over the wire when handling remote actors and objects; that has produced both shipped vulnerabilities and long-running design discussion about attacker-controlled contexts:</p>
+<ul>
+<li><a href="https://github.com/mastodon/mastodon/security/advisories/GHSA-3fjr-858r-92rw"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> mastodon/mastodon GHSA-3fjr-858r-92rw</a></li>
+<li><a href="https://socialhub.activitypub.rocks/t/potential-security-vulnerability-remote-json-ld-contexts-may-be-used-to-bypass-restrictions-when-arbitrary-objects-are-allowed-to-be-created/5439">SocialHub — remote JSON-LD contexts in federation</a></li>
+</ul>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1 0 1.43-.98 2.63-2.31 3l1.46 1.44C20.88 15.61 22 13.95 22 12a5 5 0 0 0-5-5m-1 4h-2.19l2 2H16zM2 4.27l3.11 3.11A4.99 4.99 0 0 0 2 12a5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1 0-1.59 1.21-2.9 2.76-3.07L8.73 11H8v2h2.73L13 15.27V17h1.73l4.01 4L20 19.74 3.27 3z"/></svg></span> <strong>Context Unavailable</strong></p>
+<hr />
+<p>The context URL stops resolving entirely. A processor that cannot retrieve a context cannot expand any of the terms it defines, so the document becomes unprocessable regardless of whether its own bytes are intact. Remote URLs are inherently fragile over time: link rot, server shutdowns, and deleted documents are ordinary events on a long enough horizon.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1c-1.11 0-2 .89-2 2v4c0 1.11.89 2 2 2H1v2h12V9h-3c1.11 0 2-.89 2-2V3c0-1.11-.89-2-2-2zm0 2h6v4H4zm10 10c-1.11 0-2 .89-2 2v4c0 1.11.89 2 2 2h-3v2h12v-2h-3c1.11 0 2-.89 2-2v-4c0-1.11-.89-2-2-2zm-10.12.46-1.42 1.42L4.59 17l-2.13 2.12 1.42 1.42L6 18.41l2.12 2.13 1.42-1.42L7.41 17l2.13-2.12-1.42-1.42L6 15.59zM14 15h6v4h-6z"/></svg></span> <strong>Client Offline</strong></p>
+<hr />
+<p>Many JSON-LD and YAML-LD workflows need documents to remain processable without any network access at all: air-gapped deployments, archival workflows, reproducible builds, local analysis, privacy-sensitive processing, or simply working offline on a laptop. This is separate from server failure: a context server may be healthy and reachable in principle, yet the document still fails in any environment that forbids or lacks network access.</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></svg></span> <strong>Privacy Exposure</strong></p>
+<hr />
+<p>Each remote context fetch tells the context publisher <em>which document</em> is being processed and <em>by whom</em> — a timing and correlation signal. The JSON-LD WG addresses this under privacy considerations for remote contexts (<a href="https://github.com/w3c/json-ld-syntax/issues/430"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#430</a>).</p>
+</li>
+<li>
+<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <strong>Server Overloaded</strong></p>
+<hr />
+<p>A context URL shared across millions of documents generates a fetch every time any processor encounters any of those documents. High-volume deployments such as ActivityPub federation, Verifiable Credential issuers, and bulk RDF pipelines can produce enormous request rates against a handful of context servers. This is precisely why the JSON-LD Best Practices <a href="https://w3c.github.io/json-ld-bp/#cache">recommend liberal cache-control headers</a> and why implementations such as <a href="https://github.com/mastodon/mastodon/pull/9412"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> mastodon/mastodon#9412</a> cache contexts rather than fetching them on demand.</p>
+</li>
+</ul>
+</div>
+<p>The specification itself points toward one mitigation direction for semantic instability, which brings us to the first alternative.</p>
+<h2 id="alternatives">Alternatives</h2>
+<p>The matrix below summarizes how each alternative addresses the six risks above. Each alternative name links to its tab for details.</p>
+<p>Legend: <img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> mitigates, <img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> partially or conditionally mitigates, <img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> does not mitigate.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: center;">Context Changed</th>
+<th style="text-align: center;">Context Spoofed</th>
+<th style="text-align: center;">Context Unavailable</th>
+<th style="text-align: center;">Client Offline</th>
+<th style="text-align: center;">Privacy Exposure</th>
+<th style="text-align: center;">Server Overloaded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#sri"><code>@sri</code></a></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+</tr>
+<tr>
+<td><a href="#protected"><code>@protected</code></a></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+</tr>
+<tr>
+<td><a href="#inline">Inline Contexts</a></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+</tr>
+<tr>
+<td><a href="#hash">Hash Fragment in <code>application/ld+json</code></a></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+</tr>
+<tr>
+<td><a href="#content-addressed">Content-Addressed Context URIs</a></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+</tr>
+<tr>
+<td><a href="#cache">Aggressively Cache Contexts</a></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+</tr>
+<tr>
+<td><a href="#allowlist">Use a Vetted Context Allowlist</a></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
+</tr>
+<tr>
+<td><a href="#origin">Origin-Based Policy</a></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
+</tr>
+</tbody>
+</table>
+<p>The tabs below provide the example and the implementation tradeoffs for each alternative.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:8"><input checked="checked" id="sri" name="__tabbed_1" type="radio" /><input id="protected" name="__tabbed_1" type="radio" /><input id="inline" name="__tabbed_1" type="radio" /><input id="hash" name="__tabbed_1" type="radio" /><input id="content-addressed" name="__tabbed_1" type="radio" /><input id="cache" name="__tabbed_1" type="radio" /><input id="allowlist" name="__tabbed_1" type="radio" /><input id="origin" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="sri"><code>@sri</code></label><label for="protected"><code>@protected</code></label><label for="inline">Inline</label><label for="hash">Hash</label><label for="content-addressed">Content-Addressed</label><label for="cache">Cache</label><label for="allowlist">Allowlist</label><label for="origin">Origin</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<blockquote>
+<p>Future versions of this specification may incorporate subresource integrity [<a href="https://www.w3.org/TR/json-ld11/#bib-sri">SRI</a>] as a means of ensuring that cached and retrieved content matches data retrieved from remote servers; see <a href="https://github.com/w3c/json-ld-syntax/issues/86"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#86</a>.</p>
+<p>— <a href="https://www.w3.org/TR/json-ld11/#security">JSON-LD 1.1 § Security Considerations</a></p>
+</blockquote>
+<p>One concrete proposal is <a href="https://github.com/w3c/json-ld-syntax/issues/108"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#108</a> (see also <a href="https://github.com/w3c/json-ld-syntax/issues/422"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#422</a>). PyLD does not implement it, so today the document below is rejected as invalid, whatever the hash says:</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john-lennon-sri.jsonld</span><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;@context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;@value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://json-ld.org/contexts/person.jsonld&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;@sri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256-abc123...&quot;</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://dbpedia.org/resource/John_Lennon&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;John Lennon&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1940-10-09&quot;</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;spouse&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">&quot;http://dbpedia.org/resource/Yoko_Ono&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">&quot;http://dbpedia.org/resource/Cynthia_Lennon&quot;</span>
+<span class="w">  </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+<div markdown>
+<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
+│ (&#39;Invalid JSON-LD syntax; keywords cannot be overridden.&#39;,) Type:            │
+│ jsonld.SyntaxError Code: keyword redefinition Details: {&#39;context&#39;:           │
+│ {&#39;@value&#39;: &#39;https://json-ld.org/contexts/person.jsonld&#39;, &#39;@sri&#39;:             │
+│ &#39;sha256-abc123...&#39;}, &#39;term&#39;: &#39;@value&#39;}                                       │
+╰──────────────────────────────────────────────────────────────────────────────╯
+</code></pre></div>
+</div>
+</div></p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Familiar model</strong>: Direct analogy to a proven browser standard, HTML SRI</li>
+<li><strong>Self-contained reference</strong>: The hash travels with the reference, with no separate lockfile
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Awkward object form</strong>: A plain URL reference turns into a structured object, making the simplest <code>@context</code> case heavier and less readable</li>
+<li><strong>Syntax ambiguity</strong>: It is unclear how to distinguish metadata objects from inline context-by-value objects</li>
+<li><strong>Incomplete coverage</strong>: Does not yet cover <code>@import</code> chains
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<blockquote>
+<p>Used to prevent <a href="https://www.w3.org/TR/json-ld11/#dfn-term-definition">term definitions</a> of a context to be overridden by other contexts.</p>
+<p>— <a href="https://www.w3.org/TR/json-ld11/#syntax-tokens-and-keywords">JSON-LD 1.1 § Syntax Tokens and Keywords</a></p>
+</blockquote>
+<p>For example, the John Lennon document could protect <code>born</code> and <code>spouse</code>
+before a later spoofed context is loaded. Instead of producing the spoofed
+graph, the processor rejects the document:</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john-lennon-protected.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">born</span><span class="p">:</span>
+<span class="w">      </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/birthDate</span>
+<span class="w">      </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xsd:date</span>
+<span class="w">      </span><span class="s">&quot;@protected&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">spouse</span><span class="p">:</span>
+<span class="w">      </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/spouse</span>
+<span class="w">      </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;@id&quot;</span>
+<span class="w">      </span><span class="s">&quot;@protected&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
+<span class="w">    </span><span class="nt">xsd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://www.w3.org/2001/XMLSchema#</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">person-spoofed.jsonld</span><span class="w">  </span><span class="c1"># Spoofed, https://json-ld.org/contexts/person.jsonld was here originally</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
+<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
+<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
+<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</div>
+<div markdown>
+<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
+│ (&#39;Invalid JSON-LD syntax; tried to redefine a protected term.&#39;,) Type:       │
+│ jsonld.SyntaxError Code: protected term redefinition Details: {&#39;context&#39;:    │
+│ {&#39;Person&#39;: &#39;http://xmlns.com/foaf/0.1/Person&#39;, &#39;xsd&#39;:                        │
+│ &#39;http://www.w3.org/2001/XMLSchema#&#39;, &#39;name&#39;:                                 │
+…
+</code></pre></div>
+</div>
+</div></p>
+<p>That only helps when terms are protected before the later context is loaded; it does not authenticate the fetched context.</p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_1"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Already in JSON-LD 1.1</strong>: No new syntax or future revision is required
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_1"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Messy inline setup</strong>: Meaningful protection requires declaring key terms inline before loading remote contexts, which reduces the value of loading them remotely at all</li>
+<li><strong>Limited scope</strong>: It protects named term definitions, not terms resolved through <code>@vocab</code> or <code>@base</code></li>
+<li><strong>No fetch integrity</strong>: It does not authenticate the remote context or pin its bytes</li>
+<li><strong>No <code>@import</code> fix</strong>: Imported contexts still extend the same remote trust boundary
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<blockquote>
+<p>In <a href="https://www.w3.org/TR/json-ld11/#dfn-json-ld-document">JSON-LD documents</a>, <a href="https://www.w3.org/TR/json-ld11/#dfn-context">contexts</a> may also be specified inline. This has the advantage that documents can be processed even in the absence of a connection to the Web.</p>
+<p>— <a href="https://www.w3.org/TR/json-ld11/#the-context">JSON-LD 1.1 § The Context</a></p>
+</blockquote>
+<p>Instead of URL references in the John Lennon document, embed the needed term
+definitions directly in the document itself.</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john-lennon-inline-context.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">  </span><span class="nt">born</span><span class="p">:</span>
+<span class="w">    </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/birthDate</span>
+<span class="w">    </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xsd:date</span>
+<span class="w">  </span><span class="nt">spouse</span><span class="p">:</span>
+<span class="w">    </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/spouse</span>
+<span class="w">    </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;@id&quot;</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://xmlns.com/foaf/0.1/name</span>
+<span class="w">  </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
+<span class="w">  </span><span class="nt">xsd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://www.w3.org/2001/XMLSchema#</span>
+<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
+<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
+<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</div>
+<div markdown>
+<pre class="mermaid"><code>graph LR
+  Be98757419880("⬜ John Lennon")
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  B7476fd72e886("⬜ John Lennon")
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  Be98757419880 --- Edge_c5e2fc9beae4(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_c5e2fc9beae4 "http://schema.org/spouse"
+  B7476fd72e886 --- Edge_6ef29998a64b(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_6ef29998a64b "http://schema.org/spouse"
+  Be98757419880 --- Edge_81b658711729(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_81b658711729 "http://schema.org/spouse"
+  B7476fd72e886 --- Edge_42f74c177409(["birthDate"])--&gt; Literal_4649fa93775b
+  click Edge_42f74c177409 "http://schema.org/birthDate"
+  B7476fd72e886 --- Edge_2c9b94efe0c9(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_2c9b94efe0c9 "http://schema.org/spouse"
+  Be98757419880 --- Edge_7aecc1aef008(["birthDate"])--&gt; Literal_4649fa93775b
+  click Edge_7aecc1aef008 "http://schema.org/birthDate"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_c5e2fc9beae4,Edge_6ef29998a64b,Edge_81b658711729,Edge_42f74c177409,Edge_2c9b94efe0c9,Edge_7aecc1aef008 predicate
+</code></pre>
+</div>
+</div></p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_2"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Single-file semantics</strong>: The document fully carries the term definitions it depends on</li>
+<li><strong>No loader policy</strong>: Correct processing does not depend on cache or document-loader configuration
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_2"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Verbose</strong>: Large shared contexts such as <code>schema.org</code> are repeated in every document</li>
+<li><strong>No deduplication</strong>: Context updates require re-issuing all documents
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<blockquote>
+<p>The Working Group intends to address this problem through more explanatory specification text, but also through the exploration of options such as the addition of a hash fragment to be used with the application/ld+json media type responses. This fragment conveys a content hash which may be used by implementations to further confirm and handle the intentions of the original document author.</p>
+<p>— <a href="https://w3c.github.io/json-ld-charter-2025/#scope">JSON-LD Working Group Charter § Scope</a></p>
+</blockquote>
+<p>For the John Lennon context, this would look like:</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john-lennon-context-response.http</span><pre><span></span><code><span class="err">Content-Type: application/ld+json; hash=&quot;sha256-abc123...&quot;</span>
+</code></pre></div>
+</div>
+<div markdown>
+<pre class="mermaid"><code>graph LR
+  http___dbpedia_org_resource_John_Lennon("John Lennon")
+  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
+  click Edge_9257fc1d9793 "http://schema.org/birthDate"
+  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_dc81cc5be03d "http://schema.org/spouse"
+  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
+</code></pre>
+</div>
+</div></p>
+<p>This does not mitigate the risks above because the hash is supplied by the response server, not by the document that references the context.</p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_3"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Transport-level check</strong>: The hash arrives together with the response</li>
+<li><strong>Transparent to authors</strong>: No syntax change required
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_3"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Server adoption required</strong>: Existing context servers such as <code>schema.org</code> and <code>w3id.org</code> would need to emit the header</li>
+<li><strong>HTTP-only scope</strong>: It only helps when contexts are fetched through cooperating HTTP servers, not when they are copied, mirrored, or embedded elsewhere
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<blockquote>
+<p>This document defines the "Named Information" identifier, which provides a set of standard ways to use hash function outputs in names.</p>
+<p>— <a href="https://datatracker.ietf.org/doc/html/rfc6920#section-1">RFC 6920 § 1: Introduction</a></p>
+</blockquote>
+<p>Replace location-based context URLs with content-hash-based URIs: IPFS CIDs, <code>ni:</code> URIs, or Trusty URIs. For the John Lennon example, that means replacing the location-based person context with a content-addressed one. PyLD has no loader for <code>ni:</code> URIs, so today it cannot load this context at all:</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john-lennon-content-addressed.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ni:///sha-256;abc123...?ct=application/ld+json</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
+<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
+<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
+<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
+<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+</div>
+<div markdown>
+<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
+│ Failed to load the context.                                                  │
+│                                                                              │
+│ URL of the context: ni:///sha-256;abc123...?ct=application/ld+json Reason:   │
+│ Cannot choose the loader by URL protocol.                                    │
+│                                                                              │
+│  • URL: ni:/sha-256;abc123...?ct=application/ld+json                         │
+│  • Scheme: ni                                                                │
+│  • Available schemes: file, http, https                                      │
+╰──────────────────────────────────────────────────────────────────────────────╯
+</code></pre></div>
+</div>
+</div></p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_4"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Built-in integrity</strong>: The URI itself is the integrity check, so mutation produces a different URI by construction</li>
+<li><strong>Architectural fit</strong>: Consistent with broader Linked Data trust literature, including <a href="https://trustyuri.net/">Trusty URIs</a> and nanopublications
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_4"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Migration cost</strong>: All existing context URLs such as <code>schema.org</code> and <code>w3id.org</code> would need to be replaced or aliased</li>
+<li><strong>Weak adoption</strong>: The <code>ni:</code> scheme has no mainstream adoption, and IPFS adds infrastructure dependency</li>
+<li><strong>Version churn</strong>: Context versioning becomes explicit URI changes, which may complicate backwards compatibility
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<blockquote>
+<p>Services providing a JSON-LD Context SHOULD set HTTP cache-control headers to allow liberal caching of such contexts, and clients SHOULD attempt to use a locally cached version of these documents.</p>
+<p>— <a href="https://w3c.github.io/json-ld-bp/#cache-json-ld-contexts">JSON-LD Best Practices: Cache JSON-LD Contexts</a></p>
+</blockquote>
+<p>Aggressive caching keeps processors from repeatedly fetching the same shared context URL. It helps most after a known-good first fetch: later runs can reuse cached bytes, tolerate temporary outages, and avoid hammering shared context servers.</p>
+<p>PyLD 3.2.0 and later include <code>SqliteCacheRequestsDocumentLoader</code>, a document loader that keeps fetched documents in an SQLite cache on disk (<a href="https://github.com/digitalbazaar/pyld/issues/253"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> digitalbazaar/pyld#253</a>). A context server can allow such caching with response headers like these:</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john-lennon-context-cache-response.http</span><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
+<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/ld+json</span>
+<span class="na">Cache-Control</span><span class="o">:</span> <span class="l">public, max-age=31536000, immutable</span>
+
+<span class="p">{</span>
+<span class="w">  </span><span class="nd">&quot;@context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nd">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/birthDate&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nd">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</div>
+</div></p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_5"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Server relief</strong>: Reduces repeated fetches against shared public context servers</li>
+<li><strong>Warm-cache resilience</strong>: Repeat processing can survive temporary server or network failures
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_5"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>First fetch still matters</strong>: A cache does not authenticate the first response or make spoofed bytes trustworthy</li>
+<li><strong>Not permanent</strong>: Cached entries may expire, be evicted, or differ between deployments</li>
+<li><strong>Limited offline privacy</strong>: Offline and privacy benefits only apply after the context is already cached locally
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p>For air-gapped, security-hardened, reproducible, or privacy-sensitive deployments, a processor can refuse the network entirely and resolve known context URLs only from vetted local files.</p>
+<p>PyLD 3.1.0 and later include <code>FrozenDocumentLoader</code> (<a href="https://github.com/digitalbazaar/pyld/pull/250"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> digitalbazaar/pyld#250</a>), which converts the document to RDF using only an explicit allowlist of local context files:</p>
+<p><div class="grid" markdown>
+<div markdown>
+<div class="highlight"><span class="filename">john_lennon_vetted_loader.py</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pyld</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenDocumentLoader</span><span class="p">,</span> <span class="n">jsonld</span>
+
+<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
+
+<span class="n">loader</span> <span class="o">=</span> <span class="n">FrozenDocumentLoader</span><span class="p">(</span>
+    <span class="n">documents</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">&quot;https://json-ld.org/contexts/person.jsonld&quot;</span><span class="p">:</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">&quot;person.jsonld&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;https://json-ld.org/contexts/dollar-convenience.jsonld&quot;</span><span class="p">:</span> <span class="p">(</span>
+            <span class="n">HERE</span> <span class="o">/</span> <span class="s2">&quot;dollar-convenience.jsonld&quot;</span>
+        <span class="p">),</span>
+    <span class="p">},</span>
+<span class="p">)</span>
+
+<span class="n">document</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">((</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">&quot;john-lennon.yamlld&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
+
+<span class="n">rdf_dataset</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">to_rdf</span><span class="p">(</span>
+    <span class="n">document</span><span class="p">,</span>
+    <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;documentLoader&quot;</span><span class="p">:</span> <span class="n">loader</span><span class="p">},</span>
+<span class="p">)</span>
+</code></pre></div>
+</div>
+<div markdown>
+<pre class="mermaid"><code>graph LR
+  http___dbpedia_org_resource_John_Lennon("John Lennon")
+  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
+  Literal_4649fa93775b[["📅 1940-10-09"]]
+  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
+  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
+  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
+  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
+  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
+  click Edge_9257fc1d9793 "http://schema.org/birthDate"
+  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
+  click Edge_dc81cc5be03d "http://schema.org/spouse"
+  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
+  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
+</code></pre>
+</div>
+</div></p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_6"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>PyLD-managed allowlist</strong>: Uses a reusable document loader instead of custom fetch logic</li>
+<li><strong>Strict local policy</strong>: Unknown context URLs are refused instead of fetched</li>
+<li><strong>Fits controlled deployments</strong>: Works well for archival, reproducible, air-gapped, and privacy-sensitive processing
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_6"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Operational burden</strong>: Requires an organizational process to update and re-vet cached copies</li>
+<li><strong>Policy portability gap</strong>: A document does not carry its own trust policy, so another deployment may resolve the same contexts differently
+</div>
+</div></li>
+</ul>
+</div>
+<div class="tabbed-block">
+<blockquote>
+<p>The same-origin policy uses URIs to designate trust relationships.</p>
+<p>— <a href="https://www.rfc-editor.org/rfc/rfc6454.html#section-3.5">RFC 6454 § 3.5: Conclusion</a></p>
+</blockquote>
+<p>Applied to JSON-LD context loading: a document from <code>https://example.org</code> would load same-origin contexts by default; cross-origin contexts would require explicit CORS permission. This is a rejected non-solution: it controls origin access, not context bytes or durability.</p>
+<p><div class="grid" markdown>
+<div markdown></p>
+<h4 id="pro_7"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
+<ul>
+<li><strong>Self-describing policy</strong>: No external configuration or allowlist is needed</li>
+<li><strong>Mature model</strong>: It is already implemented in every web browser
+</div></li>
+</ul>
+<div markdown>
+<h4 id="contra_7"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
+<ul>
+<li><strong>Impractical default</strong>: Most real JSON-LD usage is cross-origin by design, so shared vocabularies such as <code>schema.org</code> and <code>w3id.org</code> would be blocked without a cross-origin permission mechanism</li>
+<li><strong>Wrong layer</strong>: It restricts <em>who</em> can serve contexts, not <em>what</em> they contain; a same-origin server can still change, spoof, or lose its context
+</div>
+</div></li>
+</ul>
+</div>
+</div>
+</div>
 <details class="note">
 <summary>As a graph</summary>
 <pre class="mermaid"><code>graph LR
@@ -3219,662 +3875,6 @@
   class Edge_0dbf771013ef,Edge_585b53a11648,Edge_0967b0627c6a,Edge_6624ac57fe2b,Edge_a1859f621cbf,Edge_1246b540467d,Edge_ac864a252e75,Edge_27eda8560a46,Edge_cab7d4c3fb2a,Edge_6833728a48b1,Edge_1ae267853a4c,Edge_a13fa6f8bd48,Edge_958ea37e2fc6,Edge_025924df6032,Edge_bdfc270aa5b4,Edge_0a321235074a,Edge_b6785400ce24,Edge_43b60492480c,Edge_4cef24f2576c,Edge_a6a968f9e0c5,Edge_d07c3015b1f0,Edge_899e6973cab9,Edge_03f1b8119393,Edge_4b6e8dcab6e6,Edge_7e2bf16e06b1,Edge_e705822c778e,Edge_2bf78ee1164e,Edge_4050b007fb34,Edge_1a6b1c64b1ac,Edge_ab94e6c07f97,Edge_025faaf50956,Edge_cbb8589bdaa5,Edge_03d9c54282d6,Edge_d2eb8e908250,Edge_592114edf387,Edge_a3782535b861,Edge_22803efa266c,Edge_a9d4a0d67339,Edge_91dd83e9ac57,Edge_8f2fce7f10a5,Edge_93f97f14a115,Edge_a9c1e394be55,Edge_b03078c7856a,Edge_c223b1ade570,Edge_a4a0e82329de,Edge_d4a3c3194405,Edge_ee73d3885959,Edge_666b36b237a4,Edge_52e1babb8e2c,Edge_e61aa2b59977,Edge_067e1c913be5,Edge_43344b7d11a9,Edge_b7c8107c5284,Edge_19943a80e231,Edge_d7b7a9b34d32,Edge_99fd69d45021,Edge_08ce0ba6901f,Edge_c308e8284373,Edge_94f0f020adf6,Edge_350a3b05bc91,Edge_a90ceabe6fe7,Edge_359bce4e9ea9,Edge_79acd5545129,Edge_f294cfaaf099,Edge_104ed5033cbf,Edge_3558319592ff,Edge_364bfbd01847,Edge_fe687841dafe,Edge_b460d0b5fc4e,Edge_cec48d0ae441,Edge_eb009e6c0cf9,Edge_0e9baeea9d58,Edge_7c755443ec40,Edge_c97ebc0867d0,Edge_3836b13899bc,Edge_2dc6560c3dae,Edge_ce283649a3d5,Edge_3ecae8eaf84e,Edge_995349c78be2,Edge_e4ad86a8cff8,Edge_e9bb12131821,Edge_eb5d749f26ed,Edge_158a14410b70,Edge_ba66f33396e2,Edge_90265ac10014,Edge_b53d4759e0c5,Edge_ae92f178680e,Edge_aab55da96bcc,Edge_ae2d8ad18586,Edge_2752dc24bb27,Edge_ab02b0f25e29,Edge_771d16de94ff,Edge_a52333679d9b,Edge_6800f56be73d,Edge_6a5c8365eed3,Edge_2422eff1e091,Edge_7fc1176f84a6,Edge_78dfd15552f4,Edge_b351d09f3c67,Edge_a6198a84bd0a,Edge_7d06a7894e75,Edge_5cee85a5db52,Edge_bfc917e27954,Edge_e4b16f590881,Edge_9cdcad95d9a3,Edge_0b3c6f0684f5,Edge_7c18eef294ee,Edge_72732bdc24fd,Edge_d917f10006e1,Edge_bbb80d3f2be2,Edge_6b907b2971f2,Edge_b1aa33594895,Edge_d19690566657,Edge_9b6fe05bf014,Edge_2e54cb073839,Edge_e1df3033f638,Edge_fd0105b23bc0,Edge_d0534f81a7d3,Edge_d8ca02302527,Edge_6529c27c8fa5,Edge_bd895d538cb9,Edge_80758af464d3,Edge_25ce203c52e6,Edge_8e39a02afbac,Edge_ed3984bdfb5e,Edge_b794f660e704,Edge_1c14e3fd917f,Edge_8d77f5184b56,Edge_d906c4dd5020,Edge_816c104cb127,Edge_24e76badb963,Edge_f0e44d5feeb5,Edge_b4596186582c,Edge_89b07d8d85f0,Edge_c1298f96c42f,Edge_5e8fd756639f,Edge_84ae9c0f5cf8,Edge_3c8ea495b587,Edge_de9804153b57,Edge_9013445c6704,Edge_e7be0020bd4c,Edge_0ea0f4fa23c9,Edge_12d5bc4e4d85,Edge_b5df265afd17,Edge_ef0c45c42d73,Edge_7a34f8238e54,Edge_cd4ab5b6bd59,Edge_bd3da060124d,Edge_cba98830bd8f,Edge_e08bb480d3e0,Edge_3e0a4c5f9976,Edge_fcf4a5d01cb8,Edge_10ae213f752f,Edge_b500db21906c,Edge_06a99b038d2b,Edge_193eb7ae7eb0,Edge_3f76cfef12c7,Edge_9e6852abe750,Edge_b02a0d12351c,Edge_293165bfce1a,Edge_642fbd30398b,Edge_6c15ed63c67c,Edge_43ae22b9b13b,Edge_1234090d2d04,Edge_d9b141a3896b,Edge_9c25f0603dd1,Edge_bc82630783d6,Edge_e535e75358c1,Edge_5ee230fc8f97,Edge_a5e79b70eddf,Edge_f67db9f9a360,Edge_d6dd0ef1fe78,Edge_17ab1e05ac13,Edge_783f8a197da1,Edge_5c65a7614930,Edge_2e06a5062c24,Edge_68c835f75aae,Edge_90369a19418a,Edge_8f8b0e84e49b,Edge_4d936552dea9,Edge_a5cd4f59aa53,Edge_bd59507e7ae5,Edge_1ae0f72d5562,Edge_1284d46fe0de,Edge_0075188d437e,Edge_1e7317857c04,Edge_0fc59d2334bf,Edge_e7a7a57a0ce2,Edge_c36df1951442,Edge_67f981b1f66c,Edge_f3601484e42e,Edge_9e9324aae15f,Edge_5089f4cca76a,Edge_a3c8b6054451,Edge_27c88b76c398,Edge_9abed61ba659,Edge_13c2efaf26b0,Edge_f3fa6cfb0a1c,Edge_2e37d888fe18,Edge_816c3157c91a,Edge_b10eb1f11699,Edge_cae881f500da,Edge_8ff7d74a0f50,Edge_6bd5db284f83,Edge_d5882a6f2655,Edge_e8e357cdf495,Edge_f71d60b33166,Edge_c281cbeba1a8,Edge_8c4da679ca8c,Edge_982a2bc32b3d,Edge_d3fd74cd790c,Edge_304608aebc6a,Edge_0ba272f09628,Edge_79d1c1398425,Edge_23e606799a14,Edge_0609a405030a,Edge_bf046972a431,Edge_00dba77ec5ad,Edge_b6eb20435930,Edge_5fcefba27da4,Edge_680d9d7aa427,Edge_742bcbf5ebc0,Edge_3ec985122198,Edge_dc9dec2e9f52,Edge_8923b6e1d338,Edge_f606704a872e,Edge_ff04c990a179,Edge_032e874e5d01,Edge_7d413f7016df,Edge_d61f1b4bc5d8,Edge_2d5c3941205c,Edge_3c13b27f584a,Edge_3c89feb44d0a,Edge_dd5145f4333b,Edge_10214eb91682,Edge_74e480d7a511,Edge_84a7c18f525a,Edge_863fd0975d43,Edge_aeb749692b54,Edge_c6a88b790955,Edge_82822dcf2dd6,Edge_e57c0cec2288,Edge_ea7827201fea,Edge_3bef87bf4525,Edge_2946f60e0cd7,Edge_7632e2df7e8e,Edge_2b220a9c99a5,Edge_a95616f40e02,Edge_924df2fed98a,Edge_b3826bb44bac,Edge_7be4cde1d013,Edge_3a5d42fe77fd,Edge_dda85826f53f,Edge_592295188679,Edge_9ea831d136e3,Edge_898342daa500,Edge_3d669a27762f,Edge_f49dda0ec1ea,Edge_b2e2210112c5,Edge_f041c5f0bb02,Edge_be8608328370,Edge_745b6bc6451e,Edge_10a31c1ac0d7,Edge_fe9ce2fc0d28,Edge_ff0baef2871a,Edge_3bb8ae3832c3,Edge_b5b3b4e95a18,Edge_911c434ac345,Edge_81c4608a74a2,Edge_15911b7773b0,Edge_250dc8bad292,Edge_b08020f4b1a7,Edge_858a9ff12c35,Edge_994f09aa1086,Edge_37b3921d4cda,Edge_e37e8285d6ab,Edge_75c551b65809,Edge_2349bdcd90aa,Edge_d8993dd02dc4,Edge_50fa161ed792,Edge_59806423a938,Edge_b8fc8b4ef4a1,Edge_5f1beff8bbc3,Edge_b521ae9d799f,Edge_91b50d18bc5c,Edge_6823be3135b5,Edge_9be29757573e,Edge_45ce15288e3c,Edge_8a111fc6e9b9,Edge_0b1b6d7fb147,Edge_419b64dac326,Edge_0d55f5f7b6b6,Edge_8ba6443a19b9,Edge_a9acaad23083,Edge_02f935db4616,Edge_d88e8d5cf3dd,Edge_9493ab5cf63a,Edge_8d9d7f44b283,Edge_7bf4e73a4a79,Edge_5e2263abe6c3,Edge_39af8e61dd6a,Edge_bebbde788fd2,Edge_8360ac90bbf9,Edge_f6354af8ec89,Edge_86c8ee887061,Edge_a36f978e28f0,Edge_047e2761bc2f,Edge_e6d57f049072,Edge_54fdf0184707,Edge_a81625873981,Edge_45bb6dcc366e,Edge_c07b90f06fd8,Edge_7ff633957cb3,Edge_c73a6398312d,Edge_187a87fce683,Edge_e580970e2092,Edge_c3d263659ea6,Edge_f53611a4adcd,Edge_ba57ac7a1018,Edge_646482106d9f,Edge_7ad1e92925f2,Edge_f81f5f853823,Edge_25b5fe8d8478,Edge_649a56d76a31,Edge_f21bb36560c0,Edge_55089b44f2cc,Edge_69ff95f01ffa,Edge_1a0e91875391,Edge_81d447707bc0,Edge_93e6b9a651a7,Edge_fb7caf33c31a,Edge_3b0d8efd9332,Edge_39f3292850ad,Edge_4dcb8a5f80ae,Edge_604f2e33401c,Edge_3699b0884f69,Edge_c50752059bde,Edge_d2e4407fa82a,Edge_12be12055cab,Edge_6fd8ba645b5f,Edge_b57dc3c168bf,Edge_c20480d7d924,Edge_89814fd86385,Edge_1ccd6769cd58,Edge_6573ed33a32f,Edge_e5b67fbbb3e9,Edge_3d7ff5fdc6c5,Edge_d683494e0f52,Edge_70b7bad81f5e,Edge_c36c6826948a,Edge_7c0270ebad8e,Edge_227f00a6f183,Edge_07bafe2ce30e,Edge_93340e94561c,Edge_4daad1726f0a,Edge_1e6b738b4fb2,Edge_b2b582520654,Edge_a6fe16eba0c4,Edge_4ae801fea662,Edge_ff5531058e62,Edge_de6beccd21be,Edge_f88f9c377015,Edge_ffa1d8ea4ffd,Edge_e9c3466c8f85,Edge_2b039178091d,Edge_dda1c996fa16,Edge_5022497d8bfe,Edge_90dfdd9cac2e,Edge_579694002c36,Edge_913e9bbe4b78,Edge_a6e1272d8a23,Edge_64353211e9ca,Edge_8abcab533c61,Edge_75be9abd60c0,Edge_35abaa4ed88e,Edge_b081ce4a8e35,Edge_20945e9f2e4c,Edge_1a02598c0513,Edge_c33826c38ffc,Edge_8cdf571bbd4d,Edge_dfd169148a0c,Edge_814bb355163e,Edge_c7dac8e900be,Edge_debe6b174d3e,Edge_239572ac76e1,Edge_b45dff91a596,Edge_cfe4f330105f,Edge_4fff727e6183,Edge_9dac0c7d09f7,Edge_0d4d33f0ff28,Edge_a97e7f4fa22c,Edge_5c9a15d2a0e8,Edge_532ba545838f,Edge_fe0d91e9ab0e,Edge_f2f6ebf74a85,Edge_015adc034696,Edge_f3fa1f3ff923,Edge_eae04f4753df,Edge_0d6ef235ae29,Edge_8d538d3f5901,Edge_5efc49b4025e,Edge_a99a84787f14,Edge_6a90174466fb,Edge_382baadb5d4a,Edge_062de755cf4f,Edge_f83aeb27ce30,Edge_5fe3887462ef,Edge_b04984a9e1ce,Edge_1bb29584b654,Edge_146aeb50023d,Edge_ccb8c373d954,Edge_d82e83d765b6,Edge_e6f0e0aa781e,Edge_5785edd61c18,Edge_295818406b31,Edge_a63f00a7dd8f,Edge_b1dfee9fdefa,Edge_4ac76685c519,Edge_b07276c2680a,Edge_47f2be7809df,Edge_8db9b6e138cb,Edge_a4028d35138b,Edge_651a4fb6b788,Edge_5a5b70ba9859,Edge_ebfcfca6e968,Edge_017583fff8ad,Edge_7f676f32cd0e,Edge_bc13c95d3dd5,Edge_52bcca66409e,Edge_807b7de8b433,Edge_f2806041aaf1,Edge_59de7ddf0356,Edge_46d9df008651,Edge_80e5d73ec6e7,Edge_8b6d95c0ae4f,Edge_d048473c3378,Edge_1691dbd25190,Edge_302c692f80e3,Edge_934d17a509b4,Edge_5c9a988600a1,Edge_ca5f29ef603d,Edge_940d25e786fa,Edge_71a3d5849f72,Edge_637545b189f2,Edge_106544c66f01,Edge_d998c5997814,Edge_1be5d6f9aea4,Edge_bcae54c2902f,Edge_54932d5e0172,Edge_7f934214a50e,Edge_dbd990f0ec13,Edge_a1f5b97afd36,Edge_a4c8f2d1bd12,Edge_0c3910341ace,Edge_9b07dce313b7,Edge_f40c2172e45c,Edge_06bd696de4eb,Edge_ed3736ad490a,Edge_7a876810ab98,Edge_4f93e893d68b,Edge_f08f83179188,Edge_b85967e5aea7,Edge_e4537824679e,Edge_979786c4d655,Edge_33a33d8e9cb8,Edge_8bed792dabd8,Edge_15be33c523a3,Edge_d6db90fda92a,Edge_7061f2e11418,Edge_0335f38dd9aa,Edge_81fae6608d46,Edge_5028e3fcd3b0,Edge_269ef309e79c,Edge_fc58cd67d25e,Edge_b38959660a51,Edge_20fd9e4612bd,Edge_b02d6935c5c1,Edge_fc18d0da9e20,Edge_ff0491f7570d,Edge_ff130b31f6da,Edge_e4604f731d85,Edge_272b1062034c,Edge_f6cdb390fe06,Edge_2cd9048d6636,Edge_a1d9cf1b3baf,Edge_c70c7692de46,Edge_ee1f49bf4222,Edge_9ac7fe856d98,Edge_cbcd844f7cbd,Edge_242c0b43fb20,Edge_4e6f4403faf7,Edge_c069e4bac323,Edge_26d8050ba42e,Edge_847ee4942022,Edge_f99ad21fb4f5,Edge_3e0429c43a86,Edge_46079d830d00,Edge_f2dc8f3d29ed,Edge_8e0ad74cd4f0,Edge_fa146d57c0e3,Edge_7308b2e8a4c6,Edge_5b0f50c69626,Edge_708584039806,Edge_b632d9e431e5,Edge_66114ed3f8e8,Edge_2c950385343e,Edge_29a96699540e,Edge_c4360ff96a0c,Edge_f6143fa5df04,Edge_fdb94c1b369e,Edge_700f0aff399d,Edge_50bde065b312,Edge_5684ce86a35b,Edge_bc490319d80c,Edge_5aac711e3941,Edge_55c37c13bdf2,Edge_b376b7484aa5,Edge_4dd85fa9d630,Edge_b045e039ddcc,Edge_5ad65e44c5b9,Edge_3d953fb9082d,Edge_5577fe2a8381,Edge_3427cd482f0f,Edge_93f7c05ffa41,Edge_75a83e406a05,Edge_98a3e4c6b6ed,Edge_1a62f6fa76ad,Edge_ccc86f7416ca,Edge_41e942ec23a9,Edge_8488a91617e5,Edge_54fc3b3529f5,Edge_ac0d524f8cf3,Edge_cb8837adaac4,Edge_8c810adddce4,Edge_c26b39e39e87,Edge_a741409391f2,Edge_bd5ed5745043,Edge_1d5a2fc685a9,Edge_a904a4dbcd06,Edge_38aba6046f97,Edge_8f0f8e9419c8,Edge_7c501e4e57c5,Edge_519998eec515,Edge_d775c8215476,Edge_ad6589cc03d7,Edge_9a232759afbe,Edge_e6c489c3d5ae,Edge_cb3b305763c8,Edge_3aefcef91b2c,Edge_e18153a674f2,Edge_37a2916e0808,Edge_1a4f48572532,Edge_ea62a2cb3242,Edge_db856cafcd72,Edge_239d99e28bba,Edge_63396f979e87,Edge_d1521be7b2a3,Edge_17607cf23cf4,Edge_4bdde24c52d6,Edge_1723997623f7,Edge_bf9602c4ec33,Edge_1b7ad924ddf8,Edge_bcbf96d8747e,Edge_e7f78e6abc56,Edge_4eb2f9e91a4f,Edge_4033bf5e7e3e,Edge_13984578062b,Edge_b1b503d42cdf,Edge_3cb80a64b1fc,Edge_1cd680fe8503,Edge_2b6da1ab8c03,Edge_d6b48bda4f65,Edge_7098c6d02490,Edge_154191da7d88,Edge_8fdafee9d85f,Edge_bf730c45b2c3,Edge_0e81fcd81488,Edge_bdcfedb036a1,Edge_d8964ed39a42,Edge_05e5b6dfa4db,Edge_40cd22599b8e,Edge_14e0c03404aa,Edge_813dcec20d96,Edge_f51eb48dd480,Edge_5207fab5e73e,Edge_591c60e1ce1f,Edge_7ce3265f14f6,Edge_27235d6b6701,Edge_9f76eb677516,Edge_f8d01560f4a9,Edge_3177692879f9,Edge_3201510f752b,Edge_9cb565a099bd,Edge_d0fce93257ee,Edge_286485ee9f8b,Edge_81f8004386c6,Edge_920fce87b3f1,Edge_4dfa1608f5ff,Edge_4329c2bc4875,Edge_9f1786f4be08,Edge_983974d2acb7,Edge_ccb6c2dbd740,Edge_5ed4f9669e1f,Edge_6254b8b4207b,Edge_9c2522951f14,Edge_6d152f4e1b29,Edge_9372ffa5f2e1,Edge_a14e21d30921,Edge_e851eafd08da,Edge_8be52ef92f00,Edge_3ba1148dd6ea,Edge_8a03f07644b6,Edge_9ceef5c1836a,Edge_fd157884f491,Edge_cddab3d45dc2,Edge_f6d710878152,Edge_61b1d37bff26,Edge_e7d91bbcecc1,Edge_5988729a5829,Edge_f2ca34f7f124,Edge_2202f89b7c0f,Edge_ffa33619f1de,Edge_377235c89d29,Edge_4e7df435e2fe,Edge_796dcd8ec5de,Edge_c3b389cee2c2,Edge_db96e6b360db,Edge_f64b24e132e0,Edge_ee19e591fbfe,Edge_1caede3f0e56,Edge_0e6b44aa2853,Edge_e3c4146cd42e,Edge_5ba12e04d698,Edge_afef1bd1bff3,Edge_aeae35feb80a,Edge_1df75a2fa6eb,Edge_77100d8a47eb,Edge_3b5041f788e8,Edge_4d92374e0b3f,Edge_bb93c159e90b,Edge_1536acad90c1,Edge_eb6956d40e2a,Edge_f67db62851ee,Edge_4d84703e4d38,Edge_f580ef5f7538,Edge_bc7e43b20ece,Edge_d613708ba3c4,Edge_0f39d7add59b,Edge_47d5387a482b,Edge_4c2841a1c902,Edge_3a8766c4f0a2,Edge_08919dbb6fbd,Edge_650669d2dd76,Edge_e8a4344d949f,Edge_0c42545c6dca,Edge_13c032172158,Edge_28fa8958458f,Edge_6d99ce5dce02,Edge_b0bc3bd833d9,Edge_d6eeded3ac39,Edge_06d1c7988352,Edge_f3194bab9745,Edge_e2a34b3a6575,Edge_c596f155f906,Edge_73adf066b129,Edge_02cd4f28dc34,Edge_db3f23e3993a,Edge_67800d54a502,Edge_1917168678b7,Edge_f6ff0da577dc,Edge_bf7469419e9a,Edge_c48086201262,Edge_f113450878b5,Edge_068816caad73,Edge_8d64b1b4ad1a,Edge_c11134b418de,Edge_9a9c61d06cc6,Edge_4a965919ce56,Edge_e8dff9339c14,Edge_df2b5e9837b2,Edge_35b9ed71a8dd,Edge_2e63b3486827,Edge_292fcc1e11ec,Edge_613e4081401b,Edge_de22f6336958,Edge_ec7acbb11c9e,Edge_9945695e4a7c,Edge_e9bf7952c9e5,Edge_c6ba69e3a8e1,Edge_bd3c66efa9c7,Edge_5acc822445f2,Edge_e61917ab64c2,Edge_766d5dd9134e,Edge_06294e3a076b,Edge_7804dd97451d,Edge_4a1f1aedbc0d,Edge_861dbd09bac6,Edge_440b0ec026ca,Edge_4a0034314e72,Edge_0726e0c37c98,Edge_76827e689480,Edge_ee641023ef6b,Edge_28689d807412,Edge_d97a6f721c0e,Edge_815c5d4ca7bc,Edge_f804c818d25a,Edge_8f50bf9556b7,Edge_77a8a7480d11,Edge_4cbca650e9f6,Edge_1c170dcb3028,Edge_7da29183c19b,Edge_b23cab4bd44a,Edge_036ec884ba62,Edge_530c480fb157,Edge_efa51d3c38f4,Edge_fb0cc88155e6,Edge_7fe3397b018b,Edge_522154d42c48,Edge_4efffffc81c6,Edge_8e166f7623a6,Edge_65f06dd35b44,Edge_9b9ce2287914,Edge_1327e52cfdd9,Edge_835eb1e3eac8,Edge_c8e5f404de18,Edge_01c5cc86c01e predicate
 </code></pre>
 </details>
-<h1 id="remote-contexts-considered-harmful-april-19-2026">Remote <code>@context</code>s considered harmful <small>April 19, 2026</small></h1>
-<h2 id="problem">Problem</h2>
-<p>A JSON-LD document with a remote context does not fully define its own meaning. Its semantics depend on bytes fetched later from another URL.</p>
-<p>The front page of <a href="https://json-ld.org/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg></span> <code>json-ld.org</code></a> presents us with an example statement about John Lennon, a famous British rock musician. For the sake of brevity and readability, let's rewrite this example in <a href="https://www.w3.org/TR/yaml-ld-10/">YAML-LD</a> and render it as a graph.</p>
-<div class="grid">
-<div>
-<div class="highlight"><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/person.jsonld</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
-<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
-<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
-<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
-</code></pre></div>
-</div>
-<div>
-<pre class="mermaid"><code>graph LR
-  http___dbpedia_org_resource_John_Lennon("John Lennon")
-  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
-  Literal_4649fa93775b[["📅 1940-10-09"]]
-  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
-  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
-  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
-  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
-  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
-  click Edge_9257fc1d9793 "http://schema.org/birthDate"
-  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
-  click Edge_dc81cc5be03d "http://schema.org/spouse"
-  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
-  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
-  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
-  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
-  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
-</code></pre>
-</div>
-</div>
-<p>The <a href="https://iolanta.tech">machine responsible for rendering the graph</a> was able to discern that the <code>born:</code> property maps to machine-readable <a href="http://schema.org/birthDate"><code>http://schema.org/birthDate</code></a>. That was possible thanks to the remote context that we referenced from <a href="https://json-ld.org/contexts/person.jsonld">https://json-ld.org/contexts/person.jsonld</a>, here is the relevant excerpt:</p>
-<div class="highlight"><span class="filename">person.jsonld</span><pre><span></span><code><span class="err">…</span>
-<span class="w">      </span><span class="nt">&quot;born&quot;</span><span class="p">:</span>
-<span class="w">      </span><span class="p">{</span>
-<span class="w">         </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/birthDate&quot;</span><span class="p">,</span>
-<span class="w">         </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
-<span class="w">      </span><span class="p">},</span>
-<span class="err">…</span>
-</code></pre></div>
-<h2 id="what-could-go-wrong">What could go wrong?</h2>
-<p>What if the <strong>same</strong> context URL — <code>https://json-ld.org/contexts/person.jsonld</code> — returns <strong>different</strong> JSON than authors and readers expect? Nothing in <em>your</em> repository needs to change; only the bytes served at that URL change.</p>
-<p>For instance, <a href="https://json-ld.org">json-ld.org</a> has been hacked, and now it returns a hostile response which keeps the same keys yet remaps <code>born</code> → <code>schema:deathDate</code> and <code>spouse</code> → <code>schema:parent</code>.</p>
-<p>This would alter the meaning of the document about John Lennon:</p>
-<div class="grid">
-<div>
-<div class="highlight"><span class="filename">Spoofed person.jsonld (excerpt)</span><pre><span></span><code><span class="err">…</span>
-<span class="w">    </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/deathDate&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="err">…</span>
-<span class="w">    </span><span class="nt">&quot;spouse&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/parent&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;@id&quot;</span>
-<span class="w">    </span><span class="p">},</span>
-<span class="err">…</span>
-</code></pre></div>
-</div>
-<div>
-<pre class="mermaid"><code>graph LR
-  http___dbpedia_org_resource_John_Lennon("John Lennon")
-  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
-  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
-  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
-  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
-  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
-  Literal_4649fa93775b[["📅 1940-10-09"]]
-  http___dbpedia_org_resource_John_Lennon --- Edge_038343392367(["parent"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
-  click Edge_038343392367 "http://schema.org/parent"
-  http___dbpedia_org_resource_John_Lennon --- Edge_987e5ca265cd(["parent"])--&gt; http___dbpedia_org_resource_Yoko_Ono
-  click Edge_987e5ca265cd "http://schema.org/parent"
-  http___dbpedia_org_resource_John_Lennon --- Edge_b874d06e2ae5(["deathDate"])--&gt; Literal_4649fa93775b
-  click Edge_b874d06e2ae5 "http://schema.org/deathDate"
-  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
-  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
-  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  class Edge_038343392367,Edge_987e5ca265cd,Edge_b874d06e2ae5 predicate
-</code></pre>
-</div>
-</div>
-<p><a href="https://www.w3.org/TR/json-ld11/#security">JSON-LD 1.1 specification § Security Considerations</a> warns:</p>
-<blockquote>
-<p>JSON-LD contexts that are loaded from the Web over non-secure connections, such as
-HTTP, run the risk of being altered by an attacker such that they may modify the
-JSON-LD active context in a way that could compromise security.</p>
-</blockquote>
-<p>Being hacked is not the only risk associated with remote contexts.</p>
-<h2 id="risks">Risks</h2>
-<div class="grid cards">
-<ul>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg></span> <strong>Context Changed</strong></p>
-<hr />
-<p>The context publisher does not need to be malicious for old documents to change meaning. A maintainer can revise a term mapping, publish an incompatible new version at the same URL, or make an ordinary mistake while editing the context. Existing documents keep pointing at the same URL, but now expand to different IRIs than they did when they were written.</p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.06 13c-1.86 0-3.42 1.33-3.82 3.1-.95-.41-1.82-.3-2.48-.01C10.35 14.31 8.79 13 6.94 13 4.77 13 3 14.79 3 17s1.77 4 3.94 4c2.06 0 3.74-1.62 3.9-3.68.34-.24 1.23-.69 2.32.02.18 2.05 1.84 3.66 3.9 3.66 2.17 0 3.94-1.79 3.94-4s-1.77-4-3.94-4M6.94 19.86c-1.56 0-2.81-1.28-2.81-2.86s1.26-2.86 2.81-2.86c1.56 0 2.81 1.28 2.81 2.86s-1.25 2.86-2.81 2.86m10.12 0c-1.56 0-2.81-1.28-2.81-2.86s1.25-2.86 2.81-2.86 2.82 1.28 2.82 2.86-1.27 2.86-2.82 2.86M22 10.5H2V12h20zm-6.47-7.87c-.22-.49-.78-.75-1.31-.58L12 2.79l-2.23-.74-.05-.01c-.53-.15-1.09.13-1.29.64L6 9h12l-2.44-6.32z"/></svg></span> <strong>Context Spoofed</strong></p>
-<hr />
-<p>The context URL resolves, but returns attacker-controlled content instead of the legitimate context. This can happen through fairly ordinary failures of Internet infrastructure and ownership:</p>
-<ul>
-<li><a href="https://www.first.org/global/sigs/dns/stakeholder-advice/detection/cache-poisoning">DNS spoofing or cache poisoning</a></li>
-<li><a href="https://www.icann.org/en/icann-acronyms-and-terms/domain-name-registration-hijacking-en">Domain name hijacking</a></li>
-<li><a href="https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover">Abandoned infrastructure or expired delegated domains leading to takeover</a></li>
-<li><a href="https://www.wipo.int/pressroom/en/prdocs/1999/wipo_pr_1999_170.html">Cybersquatting</a></li>
-</ul>
-<p>ActivityPub implementations resolve JSON-LD over the wire when handling remote actors and objects; that has produced both shipped vulnerabilities and long-running design discussion about attacker-controlled contexts:</p>
-<ul>
-<li><a href="https://github.com/mastodon/mastodon/security/advisories/GHSA-3fjr-858r-92rw"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> mastodon/mastodon GHSA-3fjr-858r-92rw</a></li>
-<li><a href="https://socialhub.activitypub.rocks/t/potential-security-vulnerability-remote-json-ld-contexts-may-be-used-to-bypass-restrictions-when-arbitrary-objects-are-allowed-to-be-created/5439">SocialHub — remote JSON-LD contexts in federation</a></li>
-</ul>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1 0 1.43-.98 2.63-2.31 3l1.46 1.44C20.88 15.61 22 13.95 22 12a5 5 0 0 0-5-5m-1 4h-2.19l2 2H16zM2 4.27l3.11 3.11A4.99 4.99 0 0 0 2 12a5 5 0 0 0 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1 0-1.59 1.21-2.9 2.76-3.07L8.73 11H8v2h2.73L13 15.27V17h1.73l4.01 4L20 19.74 3.27 3z"/></svg></span> <strong>Context Unavailable</strong></p>
-<hr />
-<p>The context URL stops resolving entirely. A processor that cannot retrieve a context cannot expand any of the terms it defines, so the document becomes unprocessable regardless of whether its own bytes are intact. Remote URLs are inherently fragile over time: link rot, server shutdowns, and deleted documents are ordinary events on a long enough horizon.</p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 1c-1.11 0-2 .89-2 2v4c0 1.11.89 2 2 2H1v2h12V9h-3c1.11 0 2-.89 2-2V3c0-1.11-.89-2-2-2zm0 2h6v4H4zm10 10c-1.11 0-2 .89-2 2v4c0 1.11.89 2 2 2h-3v2h12v-2h-3c1.11 0 2-.89 2-2v-4c0-1.11-.89-2-2-2zm-10.12.46-1.42 1.42L4.59 17l-2.13 2.12 1.42 1.42L6 18.41l2.12 2.13 1.42-1.42L7.41 17l2.13-2.12-1.42-1.42L6 15.59zM14 15h6v4h-6z"/></svg></span> <strong>Client Offline</strong></p>
-<hr />
-<p>Many JSON-LD and YAML-LD workflows need documents to remain processable without any network access at all: air-gapped deployments, archival workflows, reproducible builds, local analysis, privacy-sensitive processing, or simply working offline on a laptop. This is separate from server failure: a context server may be healthy and reachable in principle, yet the document still fails in any environment that forbids or lacks network access.</p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 9a3 3 0 0 1 3 3 3 3 0 0 1-3 3 3 3 0 0 1-3-3 3 3 0 0 1 3-3m0-4.5c5 0 9.27 3.11 11 7.5-1.73 4.39-6 7.5-11 7.5S2.73 16.39 1 12c1.73-4.39 6-7.5 11-7.5M3.18 12a9.821 9.821 0 0 0 17.64 0 9.821 9.821 0 0 0-17.64 0"/></svg></span> <strong>Privacy Exposure</strong></p>
-<hr />
-<p>Each remote context fetch tells the context publisher <em>which document</em> is being processed and <em>by whom</em> — a timing and correlation signal. The JSON-LD WG addresses this under privacy considerations for remote contexts (<a href="https://github.com/w3c/json-ld-syntax/issues/430"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#430</a>).</p>
-</li>
-<li>
-<p><span class="twemoji lg middle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7zM4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9zm0 8h1v-2H9zM5 5v2h2V5zm0 8v2h2v-2z"/></svg></span> <strong>Server Overloaded</strong></p>
-<hr />
-<p>A context URL shared across millions of documents generates a fetch every time any processor encounters any of those documents. High-volume deployments such as ActivityPub federation, Verifiable Credential issuers, and bulk RDF pipelines can produce enormous request rates against a handful of context servers. This is precisely why the JSON-LD Best Practices <a href="https://w3c.github.io/json-ld-bp/#cache">recommend liberal cache-control headers</a> and why implementations such as <a href="https://github.com/mastodon/mastodon/pull/9412"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> mastodon/mastodon#9412</a> cache contexts rather than fetching them on demand.</p>
-</li>
-</ul>
-</div>
-<p>The specification itself points toward one mitigation direction for semantic instability, which brings us to the first alternative.</p>
-<h2 id="alternatives">Alternatives</h2>
-<p>The matrix below summarizes how each alternative addresses the six risks above. Each alternative name links to its tab for details.</p>
-<p>Legend: <img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> mitigates, <img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /> partially or conditionally mitigates, <img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> does not mitigate.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th style="text-align: center;">Context Changed</th>
-<th style="text-align: center;">Context Spoofed</th>
-<th style="text-align: center;">Context Unavailable</th>
-<th style="text-align: center;">Client Offline</th>
-<th style="text-align: center;">Privacy Exposure</th>
-<th style="text-align: center;">Server Overloaded</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="#sri"><code>@sri</code></a></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-</tr>
-<tr>
-<td><a href="#protected"><code>@protected</code></a></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-</tr>
-<tr>
-<td><a href="#inline">Inline Contexts</a></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-</tr>
-<tr>
-<td><a href="#hash">Hash Fragment in <code>application/ld+json</code></a></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-</tr>
-<tr>
-<td><a href="#content-addressed">Content-Addressed Context URIs</a></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-</tr>
-<tr>
-<td><a href="#cache">Aggressively Cache Contexts</a></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="⚠" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/26a0.svg" title=":warning:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-</tr>
-<tr>
-<td><a href="#allowlist">Use a Vetted Context Allowlist</a></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-<td style="text-align: center;"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /></td>
-</tr>
-<tr>
-<td><a href="#origin">Origin-Based Policy</a></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-<td style="text-align: center;"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /></td>
-</tr>
-</tbody>
-</table>
-<p>The tabs below provide the example and the implementation tradeoffs for each alternative.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:8"><input checked="checked" id="sri" name="__tabbed_1" type="radio" /><input id="protected" name="__tabbed_1" type="radio" /><input id="inline" name="__tabbed_1" type="radio" /><input id="hash" name="__tabbed_1" type="radio" /><input id="content-addressed" name="__tabbed_1" type="radio" /><input id="cache" name="__tabbed_1" type="radio" /><input id="allowlist" name="__tabbed_1" type="radio" /><input id="origin" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="sri"><code>@sri</code></label><label for="protected"><code>@protected</code></label><label for="inline">Inline</label><label for="hash">Hash</label><label for="content-addressed">Content-Addressed</label><label for="cache">Cache</label><label for="allowlist">Allowlist</label><label for="origin">Origin</label></div>
-<div class="tabbed-content">
-<div class="tabbed-block">
-<blockquote>
-<p>Future versions of this specification may incorporate subresource integrity [<a href="https://www.w3.org/TR/json-ld11/#bib-sri">SRI</a>] as a means of ensuring that cached and retrieved content matches data retrieved from remote servers; see <a href="https://github.com/w3c/json-ld-syntax/issues/86"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#86</a>.</p>
-<p>— <a href="https://www.w3.org/TR/json-ld11/#security">JSON-LD 1.1 § Security Considerations</a></p>
-</blockquote>
-<p>One concrete proposal is <a href="https://github.com/w3c/json-ld-syntax/issues/108"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#108</a> (see also <a href="https://github.com/w3c/json-ld-syntax/issues/422"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> w3c/json-ld-syntax#422</a>):</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john-lennon-sri.jsonld</span><pre><span></span><code><span class="p">{</span>
-<span class="w">  </span><span class="nt">&quot;@context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;@value&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;https://json-ld.org/contexts/person.jsonld&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">&quot;@sri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256-abc123...&quot;</span>
-<span class="w">  </span><span class="p">},</span>
-<span class="w">  </span><span class="nt">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://dbpedia.org/resource/John_Lennon&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;John Lennon&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1940-10-09&quot;</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">&quot;spouse&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="s2">&quot;http://dbpedia.org/resource/Yoko_Ono&quot;</span><span class="p">,</span>
-<span class="w">    </span><span class="s2">&quot;http://dbpedia.org/resource/Cynthia_Lennon&quot;</span>
-<span class="w">  </span><span class="p">]</span>
-<span class="p">}</span>
-</code></pre></div>
-</div>
-<div markdown>
-<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
-│ (&#39;Invalid JSON-LD syntax; keywords cannot be overridden.&#39;,) Type:            │
-│ jsonld.SyntaxError Code: keyword redefinition Details: {&#39;context&#39;:           │
-│ {&#39;@value&#39;: &#39;https://json-ld.org/contexts/person.jsonld&#39;, &#39;@sri&#39;:             │
-│ &#39;sha256-abc123...&#39;}, &#39;term&#39;: &#39;@value&#39;}                                       │
-╰──────────────────────────────────────────────────────────────────────────────╯
-</code></pre></div>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Familiar model</strong>: Direct analogy to a proven browser standard, HTML SRI</li>
-<li><strong>Self-contained reference</strong>: The hash travels with the reference, with no separate lockfile
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Awkward object form</strong>: A plain URL reference turns into a structured object, making the simplest <code>@context</code> case heavier and less readable</li>
-<li><strong>Syntax ambiguity</strong>: It is unclear how to distinguish metadata objects from inline context-by-value objects</li>
-<li><strong>Incomplete coverage</strong>: Does not yet cover <code>@import</code> chains
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>Used to prevent <a href="https://www.w3.org/TR/json-ld11/#dfn-term-definition">term definitions</a> of a context to be overridden by other contexts.</p>
-<p>— <a href="https://www.w3.org/TR/json-ld11/#syntax-tokens-and-keywords">JSON-LD 1.1 § Syntax Tokens and Keywords</a></p>
-</blockquote>
-<p>For example, the John Lennon document could protect <code>born</code> and <code>spouse</code>
-before a later spoofed context is loaded. Instead of producing the spoofed
-graph, the processor rejects the document:</p>
-<p>That only helps when terms are protected before the later context is loaded; it does not authenticate the fetched context.</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john-lennon-protected.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">born</span><span class="p">:</span>
-<span class="w">      </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/birthDate</span>
-<span class="w">      </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xsd:date</span>
-<span class="w">      </span><span class="s">&quot;@protected&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">spouse</span><span class="p">:</span>
-<span class="w">      </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/spouse</span>
-<span class="w">      </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;@id&quot;</span>
-<span class="w">      </span><span class="s">&quot;@protected&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">    </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
-<span class="w">    </span><span class="nt">xsd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://www.w3.org/2001/XMLSchema#</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">person-spoofed.jsonld</span><span class="w">  </span><span class="c1"># Spoofed, https://json-ld.org/contexts/person.jsonld was here originally</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
-<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
-<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
-<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
-</code></pre></div>
-</div>
-<div markdown>
-<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
-│ (&#39;Invalid JSON-LD syntax; tried to redefine a protected term.&#39;,) Type:       │
-│ jsonld.SyntaxError Code: protected term redefinition Details: {&#39;context&#39;:    │
-│ {&#39;Person&#39;: &#39;http://xmlns.com/foaf/0.1/Person&#39;, &#39;xsd&#39;:                        │
-│ &#39;http://www.w3.org/2001/XMLSchema#&#39;, &#39;name&#39;:                                 │
-…
-</code></pre></div>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_1"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Already in JSON-LD 1.1</strong>: No new syntax or future revision is required
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_1"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Messy inline setup</strong>: Meaningful protection requires declaring key terms inline before loading remote contexts, which reduces the value of loading them remotely at all</li>
-<li><strong>Limited scope</strong>: It protects named term definitions, not terms resolved through <code>@vocab</code> or <code>@base</code></li>
-<li><strong>No fetch integrity</strong>: It does not authenticate the remote context or pin its bytes</li>
-<li><strong>No <code>@import</code> fix</strong>: Imported contexts still extend the same remote trust boundary
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>In <a href="https://www.w3.org/TR/json-ld11/#dfn-json-ld-document">JSON-LD documents</a>, <a href="https://www.w3.org/TR/json-ld11/#dfn-context">contexts</a> may also be specified inline. This has the advantage that documents can be processed even in the absence of a connection to the Web.</p>
-<p>— <a href="https://www.w3.org/TR/json-ld11/#the-context">JSON-LD 1.1 § The Context</a></p>
-</blockquote>
-<p>Instead of URL references in the John Lennon document, embed the needed term
-definitions directly in the document itself.</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john-lennon-inline-context.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
-<span class="w">  </span><span class="nt">born</span><span class="p">:</span>
-<span class="w">    </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/birthDate</span>
-<span class="w">    </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">xsd:date</span>
-<span class="w">  </span><span class="nt">spouse</span><span class="p">:</span>
-<span class="w">    </span><span class="s">&quot;@id&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://schema.org/spouse</span>
-<span class="w">    </span><span class="s">&quot;@type&quot;</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="s">&quot;@id&quot;</span>
-<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://xmlns.com/foaf/0.1/name</span>
-<span class="w">  </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
-<span class="w">  </span><span class="nt">xsd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://www.w3.org/2001/XMLSchema#</span>
-<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
-<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
-<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
-</code></pre></div>
-</div>
-<div markdown>
-<pre class="mermaid"><code>graph LR
-  Be98757419880("⬜ John Lennon")
-  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
-  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
-  B7476fd72e886("⬜ John Lennon")
-  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
-  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
-  Literal_4649fa93775b[["📅 1940-10-09"]]
-  Be98757419880 --- Edge_c5e2fc9beae4(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
-  click Edge_c5e2fc9beae4 "http://schema.org/spouse"
-  B7476fd72e886 --- Edge_6ef29998a64b(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
-  click Edge_6ef29998a64b "http://schema.org/spouse"
-  Be98757419880 --- Edge_81b658711729(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
-  click Edge_81b658711729 "http://schema.org/spouse"
-  B7476fd72e886 --- Edge_42f74c177409(["birthDate"])--&gt; Literal_4649fa93775b
-  click Edge_42f74c177409 "http://schema.org/birthDate"
-  B7476fd72e886 --- Edge_2c9b94efe0c9(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
-  click Edge_2c9b94efe0c9 "http://schema.org/spouse"
-  Be98757419880 --- Edge_7aecc1aef008(["birthDate"])--&gt; Literal_4649fa93775b
-  click Edge_7aecc1aef008 "http://schema.org/birthDate"
-  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
-  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
-  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  class Edge_c5e2fc9beae4,Edge_6ef29998a64b,Edge_81b658711729,Edge_42f74c177409,Edge_2c9b94efe0c9,Edge_7aecc1aef008 predicate
-</code></pre>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_2"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Single-file semantics</strong>: The document fully carries the term definitions it depends on</li>
-<li><strong>No loader policy</strong>: Correct processing does not depend on cache or document-loader configuration
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_2"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Verbose</strong>: Large shared contexts such as <code>schema.org</code> are repeated in every document</li>
-<li><strong>No deduplication</strong>: Context updates require re-issuing all documents
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>The Working Group intends to address this problem through more explanatory specification text, but also through the exploration of options such as the addition of a hash fragment to be used with the application/ld+json media type responses. This fragment conveys a content hash which may be used by implementations to further confirm and handle the intentions of the original document author.</p>
-<p>— <a href="https://w3c.github.io/json-ld-charter-2025/#scope">JSON-LD Working Group Charter § Scope</a></p>
-</blockquote>
-<p>For the John Lennon context, this would look like:</p>
-<p>This does not mitigate the risks above because the hash is supplied by the response server, not by the document that references the context.</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john-lennon-context-response.http</span><pre><span></span><code><span class="err">Content-Type: application/ld+json; hash=&quot;sha256-abc123...&quot;</span>
-</code></pre></div>
-</div>
-<div markdown>
-<pre class="mermaid"><code>graph LR
-  http___dbpedia_org_resource_John_Lennon("John Lennon")
-  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
-  Literal_4649fa93775b[["📅 1940-10-09"]]
-  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
-  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
-  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
-  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
-  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
-  click Edge_9257fc1d9793 "http://schema.org/birthDate"
-  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
-  click Edge_dc81cc5be03d "http://schema.org/spouse"
-  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
-  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
-  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
-  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
-  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
-</code></pre>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_3"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Transport-level enforcement</strong>: Analogous to how SRI works in browsers</li>
-<li><strong>Transparent to authors</strong>: No syntax change required
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_3"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Server adoption required</strong>: Existing context servers such as <code>schema.org</code> and <code>w3id.org</code> would need to emit the header</li>
-<li><strong>HTTP-only scope</strong>: It only helps when contexts are fetched through cooperating HTTP servers, not when they are copied, mirrored, or embedded elsewhere
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>This document defines the "Named Information" identifier, which provides a set of standard ways to use hash function outputs in names.</p>
-<p>— <a href="https://datatracker.ietf.org/doc/html/rfc6920#section-1">RFC 6920 § 1: Introduction</a></p>
-</blockquote>
-<p>Replace location-based context URLs with content-hash-based URIs: IPFS CIDs, <code>ni:</code> URIs, or Trusty URIs. For the John Lennon example, that means replacing the location-based person context with a content-addressed one:</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john-lennon-content-addressed.yamlld</span><pre><span></span><code><span class="s">&quot;@context&quot;</span><span class="p p-Indicator">:</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ni:///sha-256;abc123...?ct=application/ld+json</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://json-ld.org/contexts/dollar-convenience.jsonld</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">dbr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://dbpedia.org/resource/</span>
-<span class="nt">$id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dbr:John_Lennon</span>
-<span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">John Lennon</span>
-<span class="nt">born</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1940-10-09</span>
-<span class="nt">spouse</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">&quot;dbr:Yoko_Ono&quot;</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">&quot;dbr:Cynthia_Lennon&quot;</span><span class="p p-Indicator">]</span>
-</code></pre></div>
-</div>
-<div markdown>
-<div class="highlight"><span class="filename">Result</span><pre><span></span><code>╭──────────────────────────────────────────────────────────────────────────────╮
-│ Failed to load the context.                                                  │
-│                                                                              │
-│ URL of the context: ni:///sha-256;abc123...?ct=application/ld+json Reason:   │
-│ Cannot choose the loader by URL protocol.                                    │
-│                                                                              │
-│  • URL: ni:/sha-256;abc123...?ct=application/ld+json                         │
-│  • Scheme: ni                                                                │
-│  • Available schemes: file, http, https                                      │
-╰──────────────────────────────────────────────────────────────────────────────╯
-</code></pre></div>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_4"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Built-in integrity</strong>: The URI itself is the integrity check, so mutation produces a different URI by construction</li>
-<li><strong>Architectural fit</strong>: Consistent with broader Linked Data trust literature, including <a href="https://trustyuri.net/">Trusty URIs</a> and nanopublications
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_4"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Migration cost</strong>: All existing context URLs such as <code>schema.org</code> and <code>w3id.org</code> would need to be replaced or aliased</li>
-<li><strong>Weak adoption</strong>: The <code>ni:</code> scheme has no mainstream adoption, and IPFS adds infrastructure dependency</li>
-<li><strong>Version churn</strong>: Context versioning becomes explicit URI changes, which may complicate backwards compatibility
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>Services providing a JSON-LD Context SHOULD set HTTP cache-control headers to allow liberal caching of such contexts, and clients SHOULD attempt to use a locally cached version of these documents.</p>
-<p>— <a href="https://w3c.github.io/json-ld-bp/#cache-json-ld-contexts">JSON-LD Best Practices: Cache JSON-LD Contexts</a></p>
-</blockquote>
-<p>Aggressive caching keeps processors from repeatedly fetching the same shared context URL. It helps most after a known-good first fetch: later runs can reuse cached bytes, tolerate temporary outages, and avoid hammering shared context servers.</p>
-<p>For PyLD, <a href="https://github.com/digitalbazaar/pyld/issues/253"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> digitalbazaar/pyld#253</a> proposes a disk-backed document loader that would persist fetched documents and honor HTTP cache metadata such as <code>Cache-Control</code>, <code>Expires</code>, <code>ETag</code>, and <code>Last-Modified</code>.</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john-lennon-context-cache-response.http</span><pre><span></span><code><span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span> <span class="m">200</span> <span class="ne">OK</span>
-<span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/ld+json</span>
-<span class="na">Cache-Control</span><span class="o">:</span> <span class="l">public, max-age=31536000, immutable</span>
-
-<span class="p">{</span>
-<span class="w">  </span><span class="nd">&quot;@context&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">&quot;born&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nd">&quot;@id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;http://schema.org/birthDate&quot;</span><span class="p">,</span>
-<span class="w">      </span><span class="nd">&quot;@type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;xsd:date&quot;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">  </span><span class="p">}</span>
-<span class="p">}</span>
-</code></pre></div>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_5"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Server relief</strong>: Reduces repeated fetches against shared public context servers</li>
-<li><strong>Warm-cache resilience</strong>: Repeat processing can survive temporary server or network failures
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_5"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>First fetch still matters</strong>: A cache does not authenticate the first response or make spoofed bytes trustworthy</li>
-<li><strong>Not permanent</strong>: Cached entries may expire, be evicted, or differ between deployments</li>
-<li><strong>Limited offline privacy</strong>: Offline and privacy benefits only apply after the context is already cached locally
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<p>For air-gapped, security-hardened, reproducible, or privacy-sensitive deployments, a processor can refuse the network entirely and resolve known context URLs only from vetted local files.</p>
-<p><a href="https://github.com/digitalbazaar/pyld/pull/250"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33s1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span> digitalbazaar/pyld#250</a> proposes <code>FrozenDocumentLoader</code>, which lets PyLD convert the document to RDF using only an explicit allowlist of local context files:</p>
-<p><div class="grid" markdown>
-<div markdown>
-<div class="highlight"><span class="filename">john_lennon_vetted_loader.py</span><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
-
-<span class="kn">import</span><span class="w"> </span><span class="nn">yaml</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">pyld</span><span class="w"> </span><span class="kn">import</span> <span class="n">FrozenDocumentLoader</span><span class="p">,</span> <span class="n">jsonld</span>
-
-<span class="n">HERE</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">parent</span>
-
-<span class="n">loader</span> <span class="o">=</span> <span class="n">FrozenDocumentLoader</span><span class="p">(</span>
-    <span class="n">documents</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">&quot;https://json-ld.org/contexts/person.jsonld&quot;</span><span class="p">:</span> <span class="n">HERE</span> <span class="o">/</span> <span class="s2">&quot;person.jsonld&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;https://json-ld.org/contexts/dollar-convenience.jsonld&quot;</span><span class="p">:</span> <span class="p">(</span>
-            <span class="n">HERE</span> <span class="o">/</span> <span class="s2">&quot;dollar-convenience.jsonld&quot;</span>
-        <span class="p">),</span>
-    <span class="p">},</span>
-<span class="p">)</span>
-
-<span class="n">document</span> <span class="o">=</span> <span class="n">yaml</span><span class="o">.</span><span class="n">safe_load</span><span class="p">((</span><span class="n">HERE</span> <span class="o">/</span> <span class="s2">&quot;john-lennon.yamlld&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">())</span>
-
-<span class="n">rdf_dataset</span> <span class="o">=</span> <span class="n">jsonld</span><span class="o">.</span><span class="n">to_rdf</span><span class="p">(</span>
-    <span class="n">document</span><span class="p">,</span>
-    <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;documentLoader&quot;</span><span class="p">:</span> <span class="n">loader</span><span class="p">},</span>
-<span class="p">)</span>
-</code></pre></div>
-</div>
-<div markdown>
-<pre class="mermaid"><code>graph LR
-  http___dbpedia_org_resource_John_Lennon("John Lennon")
-  click http___dbpedia_org_resource_John_Lennon "http://dbpedia.org/resource/John_Lennon"
-  Literal_4649fa93775b[["📅 1940-10-09"]]
-  http___dbpedia_org_resource_Yoko_Ono("Yoko Ono")
-  click http___dbpedia_org_resource_Yoko_Ono "http://dbpedia.org/resource/Yoko_Ono"
-  http___dbpedia_org_resource_Cynthia_Lennon("Cynthia Lennon")
-  click http___dbpedia_org_resource_Cynthia_Lennon "http://dbpedia.org/resource/Cynthia_Lennon"
-  http___dbpedia_org_resource_John_Lennon --- Edge_9257fc1d9793(["birthDate"])--&gt; Literal_4649fa93775b
-  click Edge_9257fc1d9793 "http://schema.org/birthDate"
-  http___dbpedia_org_resource_John_Lennon --- Edge_dc81cc5be03d(["spouse"])--&gt; http___dbpedia_org_resource_Yoko_Ono
-  click Edge_dc81cc5be03d "http://schema.org/spouse"
-  http___dbpedia_org_resource_John_Lennon --- Edge_ccd6a52ef4f0(["spouse"])--&gt; http___dbpedia_org_resource_Cynthia_Lennon
-  click Edge_ccd6a52ef4f0 "http://schema.org/spouse"
-  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
-  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
-  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
-  class Edge_9257fc1d9793,Edge_dc81cc5be03d,Edge_ccd6a52ef4f0 predicate
-</code></pre>
-</div>
-</div></p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_6"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>PyLD-managed allowlist</strong>: Uses a reusable document loader instead of custom fetch logic</li>
-<li><strong>Strict local policy</strong>: Unknown context URLs are refused instead of fetched</li>
-<li><strong>Fits controlled deployments</strong>: Works well for archival, reproducible, air-gapped, and privacy-sensitive processing
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_6"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Operational burden</strong>: Requires an organizational process to update and re-vet cached copies</li>
-<li><strong>Policy portability gap</strong>: A document does not carry its own trust policy, so another deployment may resolve the same contexts differently
-</div>
-</div></li>
-</ul>
-</div>
-<div class="tabbed-block">
-<blockquote>
-<p>The same-origin policy uses URIs to designate trust relationships.</p>
-<p>— <a href="https://www.rfc-editor.org/rfc/rfc6454.html#section-3.5">RFC 6454 § 3.5: Conclusion</a></p>
-</blockquote>
-<p>Applied to JSON-LD context loading: a document from <code>https://example.org</code> would load same-origin contexts by default; cross-origin contexts would require explicit CORS permission. This is a rejected non-solution: it controls origin access, not context bytes or durability.</p>
-<p><div class="grid" markdown>
-<div markdown></p>
-<h4 id="pro_7"><img alt="✅" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/2705.svg" title=":white_check_mark:" /> Pro</h4>
-<ul>
-<li><strong>Self-describing policy</strong>: No external configuration or allowlist is needed</li>
-<li><strong>Mature model</strong>: It is already implemented in every web browser
-</div></li>
-</ul>
-<div markdown>
-<h4 id="contra_7"><img alt="❌" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/274c.svg" title=":x:" /> Contra</h4>
-<ul>
-<li><strong>Impractical default</strong>: Most real JSON-LD usage is cross-origin by design, so shared vocabularies such as <code>schema.org</code> and <code>w3id.org</code> would be blocked without a cross-origin permission mechanism</li>
-<li><strong>Wrong layer</strong>: It restricts <em>who</em> can serve contexts, not <em>what</em> they contain; a same-origin server can still change, spoof, or lose its context
-</div>
-</div></li>
-</ul>
-</div>
-</div>
-</div>
 <script type="application/ld+json">
 [
   {
