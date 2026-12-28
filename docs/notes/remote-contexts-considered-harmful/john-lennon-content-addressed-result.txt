@@ -11,5 +11,5 @@
 💡 To see Python traceback, use:                                                
 
 pyld --log-level info to-rdf                                                    
-/home/anatoly/projects/iolanta/docs/blog/remote-contexts-considered-harmful/john
+/home/anatoly/projects/iolanta/docs/notes/remote-contexts-considered-harmful/john
 -lennon-content-addressed.yamlld                                                
