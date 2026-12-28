@@ -4,7 +4,6 @@ title: "Knowledge Graph Design: Iolanta Ontology for Linked Data Visualization"
 subtitle: "A foundational knowledge graph design for semantic web browsing and data visualization"
 exclude_from_blog: true
 hide:
-  - navigation
   - toc
 ---
 
