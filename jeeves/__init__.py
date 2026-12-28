@@ -134,7 +134,7 @@ def _load_example_graph(path: Path) -> frozenset:
 
 
 def verify_rdf_examples(
-    directory: Path = Path("docs/notes/more-rdf-mappings"),
+    directory: Path = Path("docs/more-rdf-mappings"),
 ):
     """Verify that all RDF example files in a directory yield the same triples."""
     example_files = sorted(
@@ -218,7 +218,7 @@ def _dump_iolanta_output(
 
 _REPO_ROOT = project_directory.parent
 _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR = (
-    _REPO_ROOT / "docs/notes/remote-contexts-considered-harmful"
+    _REPO_ROOT / "docs/remote-contexts-considered-harmful"
 )
 _ROADMAP_MERMAID = "https://iolanta.tech/roadmap/datatypes/mermaid"
 
@@ -247,21 +247,13 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-spoofed.mmd",
     ),
     DocsMermaidArtifact(
-        _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-inline-context.yamlld",
-        _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-inline-context.mmd",
-    ),
-    DocsMermaidArtifact(
-        _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "index.md",
-        _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "index.mmd",
-    ),
-    DocsMermaidArtifact(
         _REPO_ROOT / "docs/roadmap/iolanta-development-roadmap.yamlld",
         _REPO_ROOT / "docs/roadmap/roadmap.mmd",
         _ROADMAP_MERMAID,
     ),
     DocsMermaidArtifact(
-        _REPO_ROOT / "docs/notes/more-rdf-mappings/example.ttl",
-        _REPO_ROOT / "docs/notes/more-rdf-mappings/example.mmd",
+        _REPO_ROOT / "docs/more-rdf-mappings/example.ttl",
+        _REPO_ROOT / "docs/more-rdf-mappings/example.mmd",
     ),
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/blog/knowledge-graph-assignment/facet.yamlld",
@@ -288,8 +280,8 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _REPO_ROOT / "docs/blog/knowledge-graph-assignment/mermaid.mmd",
     ),
     DocsMermaidArtifact(
-        _REPO_ROOT / "docs/notes/nanopublish/yaml-ld.yamlld",
-        _REPO_ROOT / "docs/notes/nanopublish/yaml-ld.mmd",
+        _REPO_ROOT / "docs/nanopublish/yaml-ld.yamlld",
+        _REPO_ROOT / "docs/nanopublish/yaml-ld.mmd",
     ),
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/mermaid/example.yamlld",
@@ -325,14 +317,6 @@ def generate_remote_contexts_considered_harmful_artifacts():
         lambda: dump_pyld_output(
             directory / "john-lennon-protected.yamlld",
             directory / "john-lennon-protected-result.txt",
-        ),
-        lambda: dump_pyld_output(
-            directory / "john-lennon-sri.jsonld",
-            directory / "john-lennon-sri-result.txt",
-        ),
-        lambda: dump_pyld_output(
-            directory / "john-lennon-content-addressed.yamlld",
-            directory / "john-lennon-content-addressed-result.txt",
         ),
     )
 
