@@ -1,5 +1,5 @@
 ---
-hide: [navigation, toc]
+hide: [toc]
 ---
 
 # :material-monitor-screenshot: Screenshots
