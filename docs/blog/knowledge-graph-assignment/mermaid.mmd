@@ -1,0 +1,25 @@
+graph LR
+  https___iolanta_tech_datatypes_mermaid("Ⓜ Mermaid")
+  click https___iolanta_tech_datatypes_mermaid "https://iolanta.tech/datatypes/mermaid"
+  https___iolanta_tech_OutputDatatype("▤ iolanta.tech/OutputDatatype")
+  click https___iolanta_tech_OutputDatatype "https://iolanta.tech/OutputDatatype"
+  Literal_ee9b155b26d2[["Mermaid"]]
+  pkg_pypi_iolanta_mermaid_graph("Mermaid Graph")
+  click pkg_pypi_iolanta_mermaid_graph "pkg:pypi/iolanta#mermaid-graph"
+  Literal_e6835a48474d[["ASK WHERE { $this iolanta:has-sub-graph ?subgraph }"]]
+  Literal_c68220abab4f[["ASK WHERE { GRAPH $this { ?s ?p ?o } }"]]
+  https___iolanta_tech_datatypes_mermaid --- Edge_7a5cb3e461f1(["∈ type"])--> https___iolanta_tech_OutputDatatype
+  click Edge_7a5cb3e461f1 "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+  https___iolanta_tech_datatypes_mermaid --- Edge_8660be92ee28(["🏷 label"])--> Literal_ee9b155b26d2
+  click Edge_8660be92ee28 "http://www.w3.org/2000/01/rdf-schema#label"
+  pkg_pypi_iolanta_mermaid_graph --- Edge_d8a450804116(["▾ iolanta.tech/matches"])--> Literal_e6835a48474d
+  click Edge_d8a450804116 "https://iolanta.tech/matches"
+  pkg_pypi_iolanta_mermaid_graph --- Edge_890effb8fce0(["→ outputs"])--> https___iolanta_tech_datatypes_mermaid
+  click Edge_890effb8fce0 "https://iolanta.tech/outputs"
+  pkg_pypi_iolanta_mermaid_graph --- Edge_25a9735ec6fb(["▾ iolanta.tech/matches"])--> Literal_c68220abab4f
+  click Edge_25a9735ec6fb "https://iolanta.tech/matches"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_7a5cb3e461f1,Edge_8660be92ee28,Edge_d8a450804116,Edge_890effb8fce0,Edge_25a9735ec6fb predicate
