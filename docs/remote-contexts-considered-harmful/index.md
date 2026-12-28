@@ -1,11 +1,10 @@
 ---
 title: "Remote contexts considered harmful"
 description: Remote JSON-LD contexts make document meaning depend on mutable network resources
-date: "2026-04-19"
 hide: [toc]
 ---
 
-# Remote `@context`s considered harmful <small>April 19, 2026</small>
+# Remote `@context`s considered harmful
 
 ## Problem
 
