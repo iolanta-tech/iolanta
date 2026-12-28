@@ -26,7 +26,7 @@ hide: [toc]
 
 </div>
 
-`iolanta:visualizes` links a [nanopublication](/blog/2025-01-21-nanopublications/) assertion to the ontology whose visualization metadata it carries. The triple lives in the nanopublication's [provenance graph](https://nanopub.net/), not its assertion graph: the *assertion* describes how to group an ontology's terms (using `vann:termGroup`), while the *provenance* says which ontology that assertion is about.
+`iolanta:visualizes` links a [nanopublication](/notes/nanopublish/) assertion to the ontology whose visualization metadata it carries. The triple lives in the nanopublication's [provenance graph](https://nanopub.net/), not its assertion graph: the *assertion* describes how to group an ontology's terms (using `vann:termGroup`), while the *provenance* says which ontology that assertion is about.
 
 Iolanta uses `iolanta:visualizes` at render time to discover community-published visualization information for any ontology, without that information having to be bundled in the Iolanta repository. See the related ADR: [Publish visualization information for ontologies on …](/blog/publish-visualization-information-for-ontologies-on/).
 
@@ -76,7 +76,7 @@ The discovery code lives in [`iolanta/discovery/visualization_nanopublications.p
 
 ## Authoring overlays
 
-Files under [`docs/visualizations/`](https://github.com/iolanta-tech/iolanta/tree/master/docs/visualizations) are published to [`https://iolanta.tech/visualizations/`](https://iolanta.tech/visualizations/) as static MkDocs assets. Iolanta does **not** load them at runtime. To make an overlay discoverable, sign a visualization [nanopublication](/blog/2025-01-21-nanopublications/) whose provenance contains `iolanta:visualizes` pointing at the target ontology.
+Files under [`docs/visualizations/`](https://github.com/iolanta-tech/iolanta/tree/master/docs/visualizations) are published to [`https://iolanta.tech/visualizations/`](https://iolanta.tech/visualizations/) as static MkDocs assets. Iolanta does **not** load them at runtime. To make an overlay discoverable, sign a visualization [nanopublication](/notes/nanopublish/) whose provenance contains `iolanta:visualizes` pointing at the target ontology.
 
 ## Cache control
 
