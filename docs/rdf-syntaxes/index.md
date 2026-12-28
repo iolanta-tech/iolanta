@@ -1,11 +1,10 @@
 ---
 title: The more formats lead to RDF, the better
 description: RDF syntaxes based on different data formats do not compete with each other
-date: "2026-03-15"
 hide: [toc]
 ---
 
-# The more formats lead to RDF, the better <small>March 15, 2026</small>
+# The more formats lead to RDF, the better
 
 > **[6.5](https://tractatus.iolanta.tech/illustrated/#6.5)** For an answer which cannot be expressed the question too cannot be expressed.
 >
