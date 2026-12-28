@@ -57,7 +57,7 @@ The Iolanta ontology is implemented using [YAML-LD](https://json-ld.github.io/ya
 <div markdown>
 
 ```mermaid
-{{ (docs / 'blog/knowledge-graph-assignment/facet.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/knowledge-graph-assignment/facet.mmd"
 ```
 
 </div>
@@ -80,7 +80,7 @@ The Iolanta ontology is implemented using [YAML-LD](https://json-ld.github.io/ya
 <div markdown>
 
 ```mermaid
-{{ (docs / 'blog/knowledge-graph-assignment/output-datatype.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/knowledge-graph-assignment/output-datatype.mmd"
 ```
 
 </div>
@@ -99,7 +99,7 @@ The Iolanta ontology is implemented using [YAML-LD](https://json-ld.github.io/ya
 <div markdown>
 
 ```mermaid
-{{ (docs / 'blog/knowledge-graph-assignment/sparql-text.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/knowledge-graph-assignment/sparql-text.mmd"
 ```
 
 </div>
@@ -118,7 +118,7 @@ The Iolanta ontology is implemented using [YAML-LD](https://json-ld.github.io/ya
 <div markdown>
 
 ```mermaid
-{{ (docs / 'blog/knowledge-graph-assignment/matches.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/knowledge-graph-assignment/matches.mmd"
 ```
 
 </div>
@@ -137,7 +137,7 @@ The Iolanta ontology is implemented using [YAML-LD](https://json-ld.github.io/ya
 <div markdown>
 
 ```mermaid
-{{ (docs / 'blog/knowledge-graph-assignment/outputs.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/knowledge-graph-assignment/outputs.mmd"
 ```
 
 </div>
@@ -171,6 +171,9 @@ There are at least two ways to get a Mermaid representation of the [Facet](#face
 
 === "Within an MkDocs page, like this document"
 
+    !!! note "Update, December 28, 2026"
+        This was how the document worked when it was submitted. The site has since stopped using Iolanta in its build: the diagrams here are saved output of the CLI command, and [`sparqld`](https://sparqld.iolanta.tech) runs the queries below.
+
     {% raw %}
     ```jinja2
     {{ (docs / 'blog/knowledge-graph-assignment/facet.yamlld') | as('mermaid') }}
@@ -198,7 +201,7 @@ It is a shortened form of [https://iolanta.tech/datatypes/mermaid](https://iolan
 <div markdown>
 
 ```mermaid
-{{ (iolanta / 'iolanta/mermaid/mermaid.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/knowledge-graph-assignment/mermaid.mmd"
 ```
 
 </div>
@@ -220,7 +223,7 @@ To ascertain that, Iolanta will execute [get-query-to-facet.sparql](https://gith
 
 </div>
 <div markdown>
-{{ sparql(iolanta / 'iolanta/facets/locator/sparql/get-query-to-facet.sparql', as_datatype=URIRef('https://iolanta.tech/datatypes/mermaid')) }}
+{{ stored_sparql('docs/blog/knowledge-graph-assignment/queries/facets.rq') | sparql_table }}
 </div>
 </div>
 
@@ -236,7 +239,7 @@ For each facet returned, Iolanta evaluates its ASK pattern binding `$this` to th
 </div>
 <div markdown>
 
-⇒ which evaluates to: {{ sparql(iolanta / 'iolanta/mermaid/sparql/ask-has-triples.sparql', this=path_to_uri(docs / 'blog/knowledge-graph-assignment/facet.yamlld')) }}
+⇒ which evaluates to: {% set has_triples = stored_sparql('docs/blog/knowledge-graph-assignment/queries/has-triples.rq') %}{{ '✅' if has_triples else '❌' }} `{{ has_triples }}`
 
 </div>
 </div>
@@ -290,7 +293,7 @@ In particular, the Mermaid facet executes [graph.sparql](https://github.com/iola
 <details markdown>
 <summary>Triples for <code>facet.yamlld</code> (too many of them)</summary>
 
-{{ sparql(iolanta / 'iolanta/mermaid/sparql/graph.sparql', this=path_to_uri(docs / 'blog/knowledge-graph-assignment/facet.yamlld')) }}
+{{ stored_sparql('docs/blog/knowledge-graph-assignment/queries/triples.rq') | sparql_table }}
 
 </details>
 
