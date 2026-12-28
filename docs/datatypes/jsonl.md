@@ -28,4 +28,4 @@ rdfs:comment: >
   single `source` value, never across.
 ---
 
-{{ URIRef("https://iolanta.tech/datatypes/jsonl") | as('mkdocs-material') }}
+{{ datatype("https://iolanta.tech/datatypes/jsonl") }}
