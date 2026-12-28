@@ -29,6 +29,10 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://iolanta.tech/projects/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://iolanta.tech/visualizes/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -181,18 +185,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/decisions/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/evidence/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/evidence/projects/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://iolanta.tech/howto/armenia-pm-election/assertion/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -210,14 +202,6 @@
     </url>
     <url>
          <loc>https://iolanta.tech/howto/nanopublish-with-llm/rhysling-crater-v1/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/linked-data/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/linked-data/projects/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -342,14 +326,6 @@
     </url>
     <url>
          <loc>https://iolanta.tech/screenshots/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/shared-meaning/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/shared-meaning/projects/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
 </urlset>
