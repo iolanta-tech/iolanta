@@ -27,4 +27,4 @@ iolanta https://w3id.org/np/RA7OYmnx-3ln_AY233lElN01wSDJWDOXPz061Ah93EQ2I
 
 ![](docs/screenshots/w3id.org.np.ra7oymnx-3ln_ay233leln01wsdjwdoxpz061ah93eq2i.svg)
 
-See more [in the docs](https://iolanta.tech).
+See more [in the docs](https://iolanta.tech/browser/).
