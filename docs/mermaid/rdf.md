@@ -18,7 +18,7 @@ rdfs:comment: >
   `iolanta:icon` appear as ordinary edges.
 ---
 
-{{ URIRef("https://iolanta.tech/mermaid/rdf") | as('mkdocs-material') }}
+{{ datatype("https://iolanta.tech/mermaid/rdf") }}
 
 ## Example
 
