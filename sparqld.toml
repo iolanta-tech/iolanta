@@ -4,6 +4,6 @@ patterns = [
   "docs/**",
   "linked-data/**",
   "iolanta/mermaid/mermaid.yamlld",
-  "!docs/blog/2025-01-21-nanopublications/slides/**",
+  "!docs/notes/nanopublications-session/slides/**",
   "!docs/**/*.txt",
 ]
