@@ -3,13 +3,13 @@ title: "Remote contexts considered harmful"
 description: Remote JSON-LD contexts make document meaning depend on mutable network resources
 date: "2026-04-18"
 tags: [decision]
-hide: [navigation, toc]
+hide: [toc]
 "@context":
   - https://json-ld.org/contexts/dollar-convenience.jsonld
   - rdfs: http://www.w3.org/2000/01/rdf-schema#
     skos: http://www.w3.org/2004/02/skos/core#
     qb: http://purl.org/linked-data/cube#
-    page: https://iolanta.tech/blog/remote-contexts-considered-harmful/#
+    page: https://iolanta.tech/notes/remote-contexts-considered-harmful/#
     ibis: https://vocab.methodandstructure.com/ibis#
     skos:related:
       "@id": skos:related
@@ -436,7 +436,7 @@ $included:
 
 ??? note "As a graph"
     ```mermaid
-    --8<-- "docs/blog/remote-contexts-considered-harmful/index.mmd"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/index.mmd"
     ```
 
 # Remote `@context`s considered harmful <small>April 19, 2026</small>
@@ -450,12 +450,12 @@ The front page of [:material-web: `json-ld.org`](https://json-ld.org/) presents 
 <div class="grid" markdown>
 <div markdown>
 ```yaml
---8<-- "docs/blog/remote-contexts-considered-harmful/john-lennon.yamlld"
+--8<-- "docs/notes/remote-contexts-considered-harmful/john-lennon.yamlld"
 ```
 </div>
 <div markdown>
 ```mermaid
---8<-- "docs/blog/remote-contexts-considered-harmful/john-lennon.mmd"
+--8<-- "docs/notes/remote-contexts-considered-harmful/john-lennon.mmd"
 ```
 </div>
 </div>
@@ -465,7 +465,7 @@ The [machine responsible for rendering the graph](https://iolanta.tech) was able
 
 ```json title="person.jsonld"
 …
---8<-- "docs/blog/remote-contexts-considered-harmful/person.jsonld:19:23"
+--8<-- "docs/notes/remote-contexts-considered-harmful/person.jsonld:19:23"
 …
 ```
 
@@ -481,15 +481,15 @@ This would alter the meaning of the document about John Lennon:
 <div markdown>
 ```json title="Spoofed person.jsonld (excerpt)"
 …
---8<-- "docs/blog/remote-contexts-considered-harmful/person-spoofed.jsonld:16:19"
+--8<-- "docs/notes/remote-contexts-considered-harmful/person-spoofed.jsonld:16:19"
 …
---8<-- "docs/blog/remote-contexts-considered-harmful/person-spoofed.jsonld:59:62"
+--8<-- "docs/notes/remote-contexts-considered-harmful/person-spoofed.jsonld:59:62"
 …
 ```
 </div>
 <div markdown>
 ```mermaid
---8<-- "docs/blog/remote-contexts-considered-harmful/john-lennon-spoofed.mmd"
+--8<-- "docs/notes/remote-contexts-considered-harmful/john-lennon-spoofed.mmd"
 ```
 </div>
 </div>
@@ -577,32 +577,32 @@ The tabs below provide the example and the implementation tradeoffs for each alt
 
 === "`@sri`"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.sri.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.sri.md"
 
 === "`@protected`"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.protected.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.protected.md"
 
 === "Inline"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.inline-contexts.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.inline-contexts.md"
 
 === "Hash"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.hash-fragment.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.hash-fragment.md"
 
 === "Content-Addressed"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.content-addressed.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.content-addressed.md"
 
 === "Cache"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.aggressive-caching.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.aggressive-caching.md"
 
 === "Allowlist"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.vetted-context-allowlist.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.vetted-context-allowlist.md"
 
 === "Origin"
 
-    --8<-- "docs/blog/remote-contexts-considered-harmful/.origin-policy.md"
+    --8<-- "docs/notes/remote-contexts-considered-harmful/.origin-policy.md"
