@@ -1,0 +1,9 @@
+# Sources for the documentation site. MkDocs reads them through `mkdocs-macros-sparqld`.
+directory = "."
+patterns = [
+  "docs/**",
+  "linked-data/**",
+  "iolanta/mermaid/mermaid.yamlld",
+  "!docs/blog/2025-01-21-nanopublications/slides/**",
+  "!docs/**/*.txt",
+]
