@@ -2,7 +2,7 @@
 title: The more RDF mappings, the better
 description: It makes sense to map RDF to multiple data formats
 date: "2026-03-15"
-hide: [navigation, toc]
+hide: [toc]
 ---
 
 # The more RDF mappings, the better <small>March 15, 2026</small>
@@ -34,7 +34,7 @@ Here is a small RDF graph in :material-turtle: [Turtle](https://www.w3.org/TR/tu
 <div class="grid" markdown>
 <div markdown>
 ```turtle
---8<-- "docs/blog/2026-03-15-more-rdf-mappings/example.ttl"
+--8<-- "docs/notes/more-rdf-mappings/example.ttl"
 ```
 </div>
 <div markdown>
@@ -52,7 +52,7 @@ Here is a small RDF graph in :material-turtle: [Turtle](https://www.w3.org/TR/tu
 The graph looks like this:
 
 ```mermaid
---8<-- "docs/blog/2026-03-15-more-rdf-mappings/example.mmd"
+--8<-- "docs/notes/more-rdf-mappings/example.mmd"
 ```
 
 Turtle is the default format of examples in RDF specifications, but it is not the only one.
@@ -64,7 +64,7 @@ JSON-LD is useful when a system already speaks JSON and you want [Linked Data](h
 <div class="grid" markdown>
 <div markdown>
 ```json
---8<-- "docs/blog/2026-03-15-more-rdf-mappings/example.jsonld"
+--8<-- "docs/notes/more-rdf-mappings/example.jsonld"
 ```
 </div>
 <div markdown>
@@ -86,7 +86,7 @@ YAML-LD is useful when the same semantics should be carried in a format that is 
 <div class="grid" markdown>
 <div markdown>
 ```yaml
---8<-- "docs/blog/2026-03-15-more-rdf-mappings/example.yamlld"
+--8<-- "docs/notes/more-rdf-mappings/example.yamlld"
 ```
 </div>
 <div markdown>
@@ -109,7 +109,7 @@ RDF/XML remains useful wherever XML tooling, storage, or institutional constrain
 <div class="grid" markdown>
 <div markdown>
 ```xml
---8<-- "docs/blog/2026-03-15-more-rdf-mappings/example.rdf"
+--8<-- "docs/notes/more-rdf-mappings/example.rdf"
 ```
 </div>
 <div markdown>
@@ -129,7 +129,7 @@ CBOR-LD is a binary format useful when bandwidth or storage is the constraint.
 
 <div class="grid" markdown>
 <div markdown>
-{{ colored_bytes(docs / 'blog/2026-03-15-more-rdf-mappings/example.cborld') }}
+{{ colored_bytes(docs / 'notes/more-rdf-mappings/example.cborld') }}
 406 bytes — 36% smaller than JSON-LD, using the [reference JS implementation](https://github.com/digitalbazaar/cborld). With a registered context, compression would exceed 60%.
 </div>
 <div markdown>
