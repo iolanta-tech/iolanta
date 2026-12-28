@@ -2530,6 +2530,25 @@ platformdirs = ">=2.2.0"
 pyyaml = ">=5.1"
 
 [[package]]
+name = "mkdocs-git-revision-date-localized-plugin"
+version = "1.8.1"
+description = "Mkdocs plugin that enables displaying the localized date of the last git modification of a markdown file."
+optional = false
+python-versions = ">=3.10"
+groups = ["dev"]
+files = [
+    {file = "mkdocs_git_revision_date_localized_plugin-1.8.1-py3-none-any.whl", hash = "sha256:744512e2edeef32f6fa46add4eb597cb2b53635ffc5267a5d2e26fb9fcd4ad04"},
+    {file = "mkdocs_git_revision_date_localized_plugin-1.8.1.tar.gz", hash = "sha256:b0289028e2c1394fd21dae96a14649d95a8a075a7c245fcce9b97a4682983fb4"},
+]
+
+[package.dependencies]
+babel = ">=2.7.0"
+gitpython = ">=3.2.1"
+mkdocs = ">=1.4,<2"
+packaging = ">=20.0"
+tzdata = {version = ">=2023.3", markers = "sys_platform == \"win32\""}
+
+[[package]]
 name = "mkdocs-glightbox"
 version = "0.5.3"
 description = "MkDocs plugin supports image lightbox with GLightbox."
@@ -5074,6 +5093,19 @@ files = [
 typing-extensions = ">=4.15.0"
 
 [[package]]
+name = "tzdata"
+version = "2026.6"
+description = "Provider of IANA time zone data"
+optional = false
+python-versions = ">=2"
+groups = ["dev"]
+markers = "sys_platform == \"win32\""
+files = [
+    {file = "tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"},
+    {file = "tzdata-2026.6.tar.gz", hash = "sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d"},
+]
+
+[[package]]
 name = "uc-micro-py"
 version = "1.0.3"
 description = "Micro subset of unicode data files for linkify-it-py projects."
@@ -5576,4 +5608,4 @@ all = []
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.15,<4.0"
-content-hash = "0c375d468c35b156b9f8d6ff108b00a2d394f2395d786dd26dcff8c3e89051bf"
+content-hash = "dd4f73e1a2081ce1b5f313be0727ecb132300165b6b479687ab61b1550345ecc"
