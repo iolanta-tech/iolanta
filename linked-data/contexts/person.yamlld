@@ -1,0 +1,116 @@
+---
+"@context":
+  Person: "http://xmlns.com/foaf/0.1/Person"
+  xsd: "http://www.w3.org/2001/XMLSchema#"
+  name: "http://xmlns.com/foaf/0.1/name"
+  nickname: "http://xmlns.com/foaf/0.1/nick"
+  affiliation: "http://schema.org/affiliation"
+  depiction:
+    "@id": "http://xmlns.com/foaf/0.1/depiction"
+    "@type": "@id"
+  image:
+    "@id": "http://xmlns.com/foaf/0.1/img"
+    "@type": "@id"
+  born:
+    "@id": "http://schema.org/birthDate"
+    "@type": "xsd:date"
+  child:
+    "@id": "http://schema.org/children"
+    "@type": "@id"
+  colleague:
+    "@id": "http://schema.org/colleagues"
+    "@type": "@id"
+  knows:
+    "@id": "http://xmlns.com/foaf/0.1/knows"
+    "@type": "@id"
+  died:
+    "@id": "http://schema.org/deathDate"
+    "@type": "xsd:date"
+  email:
+    "@id": "http://xmlns.com/foaf/0.1/mbox"
+    "@type": "@id"
+  familyName: "http://xmlns.com/foaf/0.1/familyName"
+  givenName: "http://xmlns.com/foaf/0.1/givenName"
+  gender: "http://schema.org/gender"
+  homepage:
+    "@id": "http://xmlns.com/foaf/0.1/homepage"
+    "@type": "@id"
+  honorificPrefix: "http://schema.org/honorificPrefix"
+  honorificSuffix: "http://schema.org/honorificSuffix"
+  jobTitle: "http://xmlns.com/foaf/0.1/title"
+  nationality: "http://schema.org/nationality"
+  parent:
+    "@id": "http://schema.org/parent"
+    "@type": "@id"
+  sibling:
+    "@id": "http://schema.org/sibling"
+    "@type": "@id"
+  spouse:
+    "@id": "http://schema.org/spouse"
+    "@type": "@id"
+  telephone: "http://schema.org/telephone"
+  Address: "http://www.w3.org/2006/vcard/ns#Address"
+  address: "http://www.w3.org/2006/vcard/ns#address"
+  street: "http://www.w3.org/2006/vcard/ns#street-address"
+  locality: "http://www.w3.org/2006/vcard/ns#locality"
+  region: "http://www.w3.org/2006/vcard/ns#region"
+  country: "http://www.w3.org/2006/vcard/ns#country"
+  postalCode: "http://www.w3.org/2006/vcard/ns#postal-code"
+"@type":
+  - "http://schema.org/MediaObject"
+  - "http://www.w3.org/ns/json-ld#Context"
+"http://schema.org/contentUrl":
+  "@id": "https://json-ld.org/contexts/person.jsonld"
+"http://schema.org/contentSize":
+  "@value": "2436"
+"http://schema.org/sha256":
+  "@value": fca62875b9f18b27c15be69bd98b91992887bcc595b3a8b3348fa11a9347df5d
+"@reverse":
+  "http://schema.org/result":
+    "@type": "http://schema.org/CreateAction"
+    "http://schema.org/actionStatus":
+      "@id": "http://schema.org/CompletedActionStatus"
+    "http://schema.org/startTime":
+      "@value": "2026-12-28T11:41:23.878927743+00:00"
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    "http://schema.org/endTime":
+      "@value": "2026-12-28T11:41:23.922201261+00:00"
+      "@type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    "http://schema.org/instrument":
+      "@id": "https://vitrify.iolanta.tech"
+      "@type": "http://schema.org/SoftwareApplication"
+      "http://schema.org/version":
+        "@value": 0.1.4
+    "http://schema.org/object":
+      "@type": "http://www.w3.org/2011/http#Request"
+      "http://www.w3.org/2011/http#methodName":
+        "@value": GET
+      "http://www.w3.org/2011/http#absoluteURI":
+        "@value": "https://json-ld.org/contexts/person.jsonld"
+      "http://www.w3.org/2011/http#resp":
+        "@type": "http://www.w3.org/2011/http#Response"
+        "http://www.w3.org/2011/http#statusCodeValue":
+          "@value": 200
+        "http://www.w3.org/2011/http#headers":
+          - "@type": "http://www.w3.org/2011/http#ResponseHeader"
+            "http://www.w3.org/2011/http#fieldName":
+              "@value": content-type
+            "http://www.w3.org/2011/http#fieldValue":
+              "@value": application/ld+json
+          - "@type": "http://www.w3.org/2011/http#ResponseHeader"
+            "http://www.w3.org/2011/http#fieldName":
+              "@value": etag
+            "http://www.w3.org/2011/http#fieldValue":
+              "@value": "\"802ab77b413b5471bdc2e0f81644bc74\""
+          - "@type": "http://www.w3.org/2011/http#ResponseHeader"
+            "http://www.w3.org/2011/http#fieldName":
+              "@value": cache-control
+            "http://www.w3.org/2011/http#fieldValue":
+              "@value": "public, max-age=0, must-revalidate"
+          - "@type": "http://www.w3.org/2011/http#ResponseHeader"
+            "http://www.w3.org/2011/http#fieldName":
+              "@value": date
+            "http://www.w3.org/2011/http#fieldValue":
+              "@value": "Mon, 28 Dec 2026 11:41:23 GMT"
+"http://schema.org/encodingFormat":
+  "@value": application/ld+json
