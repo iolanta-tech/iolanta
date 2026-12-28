@@ -233,10 +233,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/more-rdf-mappings/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://iolanta.tech/nanopublications-session/slides/LICENSE/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -250,6 +246,10 @@
     </url>
     <url>
          <loc>https://iolanta.tech/nanopublish/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/rdf-syntaxes/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
