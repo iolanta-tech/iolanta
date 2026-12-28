@@ -45,10 +45,10 @@ hooks:
 
 nav:
   - Home: index.md
-  - notes/semantic-backbones.md
-  - notes/ontology-in-a-coding-harness.md
-  - Remote contexts considered harmful: notes/remote-contexts-considered-harmful/index.md
-  - What does a second opinion cost?: notes/second-opinion-cost/index.md
+  - semantic-backbones.md
+  - ontology-in-a-coding-harness.md
+  - Remote contexts considered harmful: remote-contexts-considered-harmful/index.md
+  - What does a second opinion cost?: second-opinion-cost/index.md
   - projects.md
 
 plugins:
