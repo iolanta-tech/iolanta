@@ -57,6 +57,8 @@ plugins:
       features:
         tags: {}
       time_format: '%d %b %Y'  # The format used to display the time
+  - git-revision-date-localized:
+      type: date
   - mkdocstrings:
       handlers:
         python:
