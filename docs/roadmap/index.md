@@ -2,7 +2,6 @@
 title: Roadmap
 hide:
   - toc
-  - navigation
 ---
 
 # :octicons-project-roadmap-24: Roadmap <small>Plugin</small>
