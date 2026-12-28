@@ -26,7 +26,7 @@ iolanta iolanta-development-roadmap.yamlld --as https://iolanta.tech/roadmap/dat
 ```
 
 ```mermaid
-{{ (docs / 'roadmap/iolanta-development-roadmap.yamlld') | as('https://iolanta.tech/roadmap/datatypes/mermaid') }}
+--8<-- "docs/roadmap/roadmap.mmd"
 ```
 
 </div>
@@ -147,13 +147,21 @@ iolanta path/to/roadmap.yamlld --as https://iolanta.tech/roadmap/datatypes/merma
 
 ### In MkDocs
 
-Use the Iolanta template to render roadmaps in your documentation:
+Save the diagram to a file next to your documentation pages:
 
-{% raw %}
-```jinja2
-{{ (docs / 'path/to/roadmap.yamlld') | as('https://iolanta.tech/roadmap/datatypes/mermaid') }}
+```shell
+iolanta docs/roadmap.yamlld --as https://iolanta.tech/roadmap/datatypes/mermaid > docs/roadmap.mmd
 ```
-{% endraw %}
+
+Include that file in a page with the [Snippets](https://facelessuser.github.io/pymdown-extensions/extensions/snippets/) extension, inside a [Mermaid code block](https://squidfunk.github.io/mkdocs-material/reference/diagrams/):
+
+````markdown
+```mermaid
+;--8<-- "docs/roadmap.mmd"
+```
+````
+
+Run the command again when the roadmap changes.
 
 ### Exporting to Images
 
