@@ -455,7 +455,7 @@ The front page of [:material-web: `json-ld.org`](https://json-ld.org/) presents 
 </div>
 <div markdown>
 ```mermaid
-{{ (docs / 'blog/remote-contexts-considered-harmful/john-lennon.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/remote-contexts-considered-harmful/john-lennon.mmd"
 ```
 </div>
 </div>
@@ -489,7 +489,7 @@ This would alter the meaning of the document about John Lennon:
 </div>
 <div markdown>
 ```mermaid
-{{ (docs / 'blog/remote-contexts-considered-harmful/john-lennon-spoofed.yamlld') | as('mermaid') }}
+--8<-- "docs/blog/remote-contexts-considered-harmful/john-lennon-spoofed.mmd"
 ```
 </div>
 </div>
