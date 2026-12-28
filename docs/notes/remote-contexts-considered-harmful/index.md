@@ -1,7 +1,7 @@
 ---
 title: "Remote contexts considered harmful"
 description: Remote JSON-LD contexts make document meaning depend on mutable network resources
-date: "2026-04-18"
+date: "2026-04-19"
 tags: [decision]
 hide: [toc]
 "@context":
@@ -434,11 +434,6 @@ $included:
     rdfs:label: does not mitigate
 ---
 
-??? note "As a graph"
-    ```mermaid
-    --8<-- "docs/notes/remote-contexts-considered-harmful/index.mmd"
-    ```
-
 # Remote `@context`s considered harmful <small>April 19, 2026</small>
 
 ## Problem
@@ -460,7 +455,7 @@ The front page of [:material-web: `json-ld.org`](https://json-ld.org/) presents 
 </div>
 </div>
 
-The [machine responsible for rendering the graph](https://iolanta.tech) was able to discern that the `born:` property maps to machine-readable [`http://schema.org/birthDate`](http://schema.org/birthDate). That was possible thanks to the remote context that we referenced from [https://json-ld.org/contexts/person.jsonld](https://json-ld.org/contexts/person.jsonld), here is the relevant excerpt:
+The machine responsible for rendering the graph was able to discern that the `born:` property maps to machine-readable [`http://schema.org/birthDate`](http://schema.org/birthDate). That was possible thanks to the remote context that we referenced from [https://json-ld.org/contexts/person.jsonld](https://json-ld.org/contexts/person.jsonld), here is the relevant excerpt:
 
 
 ```json title="person.jsonld"
@@ -518,7 +513,7 @@ Being hacked is not the only risk associated with remote contexts.
 
     The context URL resolves, but returns attacker-controlled content instead of the legitimate context. This can happen through fairly ordinary failures of Internet infrastructure and ownership:
 
-    - [DNS spoofing or cache poisoning](https://www.first.org/global/sigs/dns/stakeholder-advice/detection/cache-poisoning)
+    - [DNS spoofing or cache poisoning](https://www.first.org/global/sigs/dns/stakeholder-advice/cache-poisoning)
     - [Domain name hijacking](https://www.icann.org/en/icann-acronyms-and-terms/domain-name-registration-hijacking-en)
     - [Abandoned infrastructure or expired delegated domains leading to takeover](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/02-Configuration_and_Deployment_Management_Testing/10-Test_for_Subdomain_Takeover)
     - [Cybersquatting](https://www.wipo.int/pressroom/en/prdocs/1999/wipo_pr_1999_170.html)
@@ -606,3 +601,8 @@ The tabs below provide the example and the implementation tradeoffs for each alt
 === "Origin"
 
     --8<-- "docs/notes/remote-contexts-considered-harmful/.origin-policy.md"
+
+??? note "As a graph"
+    ```mermaid
+    --8<-- "docs/notes/remote-contexts-considered-harmful/index.mmd"
+    ```
