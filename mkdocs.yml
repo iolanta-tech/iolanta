@@ -36,7 +36,7 @@ markdown_extensions:
       custom_checkbox: true
 
 # Pages outside this menu stay online but are absent from search:
-# the Iolanta browser documentation, listed on /browser/.
+# hidden articles, and the Iolanta browser documentation listed on /browser/.
 not_in_nav: |
   /*
 
@@ -45,10 +45,6 @@ hooks:
 
 nav:
   - Home: index.md
-  - semantic-backbones.md
-  - ontology-in-a-coding-harness.md
-  - Remote contexts considered harmful: remote-contexts-considered-harmful/index.md
-  - What does a second opinion cost?: second-opinion-cost/index.md
   - projects.md
 
 plugins:
