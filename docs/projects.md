@@ -5,24 +5,64 @@ hide: [toc]
 
 # Projects
 
-To read a book as a graph:
+## :simple-semanticweb: Linked Data
 
-- [Tractatus](https://tractatus.iolanta.tech/) is a site for reading Ludwig Wittgenstein’s *Tractatus Logico-Philosophicus* in several languages, side by side. The editions and the index of German terms are also available [as a knowledge graph](https://tractatus.iolanta.tech/project/reuse/).
+<div class="grid cards" markdown>
 
-To work with Linked Data in files:
+-   __[YAML-LD](https://www.w3.org/TR/yaml-ld-10/)__
 
-- [sparqld](https://sparqld.iolanta.tech) is a live, read-only SPARQL endpoint for a directory of RDF files.
-- [vitrify](https://vitrify.iolanta.tech) saves a SPARQL response as a local file, together with the query and the evidence of retrieval.
+    ---
 
-To write it as YAML or JSON:
+    Draft W3C specification for writing [Linked Data](https://www.w3.org/DesignIssues/LinkedData.html) as YAML.
 
-- [YAML-LD](https://www.w3.org/TR/yaml-ld-10/) is the W3C specification for writing Linked Data as YAML.
-- [python-yaml-ld](https://python-yaml-ld.iolanta.tech) implements it for Python.
-- [PyLD](https://github.com/digitalbazaar/pyld) is a JSON-LD processor for Python.
+-   __[python-yaml-ld](https://python-yaml-ld.iolanta.tech)__
 
-To publish statements that can be checked:
+    ---
 
-- [nanopublishing](https://nanopublishing.iolanta.tech) is a set of agent skills to write, validate and publish nanopublications from Markdown.
-- [earl.report](https://earl.report) publishes reproducible conformance evidence for implementations of RDF and Linked Data specifications.
+    YAML-LD for Python.
 
-There is also the [Iolanta browser](/browser/), an earlier experiment in displaying Linked Data.
+-   __[PyLD](https://digitalbazaar.github.io/pyld/)__
+
+    ---
+
+    [JSON-LD](https://www.w3.org/TR/json-ld11/) processor for Python.
+
+-   __[sparqld](https://sparqld.iolanta.tech)__
+
+    ---
+
+    Serve a directory of [RDF](https://www.w3.org/TR/rdf11-concepts/) files through a live, read-only [SPARQL](https://www.w3.org/TR/sparql11-query/) endpoint.
+
+-   __[vitrify](https://vitrify.iolanta.tech)__
+
+    ---
+
+    Save a SPARQL response as a local file, together with the query and the evidence of retrieval.
+
+</div>
+
+## :material-check-decagram: Knowledge and evidence
+
+<div class="grid cards" markdown>
+
+-   __[Tractatus](https://tractatus.iolanta.tech/)__
+
+    ---
+
+    Read Wittgenstein’s *Tractatus Logico-Philosophicus* in several languages, side by side, or reuse it [as a knowledge graph](https://tractatus.iolanta.tech/project/reuse/).
+
+-   __[nanopublishing](https://nanopublishing.iolanta.tech)__
+
+    ---
+
+    Agent skills to write, validate and publish [nanopublications](https://nanopub.net/) from Markdown.
+
+-   __[earl.report](https://earl.report)__
+
+    ---
+
+    Reproducible conformance results for JSON-LD processors.
+
+</div>
+
+There is also the [Iolanta browser](browser/index.md), an earlier experiment in displaying Linked Data.
