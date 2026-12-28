@@ -3,7 +3,6 @@ title: Publish visualization information for ontologies on …
 status: decided
 date: "2026-05-06"
 tags: [decision]
-hide: [navigation]
 ---
 
 # Publish visualization information for ontologies on …
