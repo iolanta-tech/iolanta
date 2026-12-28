@@ -16,7 +16,7 @@ iolanta example.yamlld --as mermaid
 ```
 
 ```mermaid
-{{ (docs / 'mermaid/example.yamlld') | as('mermaid') }}
+--8<-- "docs/mermaid/example.mmd"
 ```
 
 ## Renderers
