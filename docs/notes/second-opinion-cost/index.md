@@ -2,14 +2,14 @@
 title: What does a second opinion cost?
 description: When one AI agent asks a stronger one for advice, the price depends on what the adviser has to read.
 date: "2026-12-28"
-hide: [navigation, toc]
+hide: [toc]
 ---
 
 # What does a second opinion cost? <small>December 28, 2026</small>
 
 An AI agent does not have to do all the thinking itself. A cheaper model can do the work and ask a stronger one for advice when it gets stuck.
 
-[Reasoning is expensive](/blog/rational-decisions/), and that is why rationality is bounded. Asking for advice looks like a way to stretch the bounds: pay for the strong mind only at the hard moments. But an adviser has to understand the situation first. What does it get to read, and what does that cost?
+[Reasoning is expensive](/notes/rational-decisions/), and that is why rationality is bounded. Asking for advice looks like a way to stretch the bounds: pay for the strong mind only at the hard moments. But an adviser has to understand the situation first. What does it get to read, and what does that cost?
 
 ## I assumed it was a short question
 
