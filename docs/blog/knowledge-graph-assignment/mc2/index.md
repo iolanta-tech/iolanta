@@ -4,7 +4,6 @@ title: "Knowledge Graph Design: Extending Iolanta Ontology"
 subtitle: "Building with confidence - modularity, time/space, entities, and queries"
 exclude_from_blog: true
 hide:
-  - navigation
   - toc
 ---
 
