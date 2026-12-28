@@ -14,7 +14,7 @@ The name appears in the W3C specification and in project descriptions for severa
 
 | Context | Meaning or use | Status and scope |
 | --- | --- | --- |
-| [W3C YAML-LD 1.0](https://www.w3.org/TR/yaml-ld-10/) | Conventions for serializing Linked Data as YAML, based on JSON-LD syntax, semantics, and APIs. | Working Draft on the Recommendation track; latest publication dated 24 October 2026 ([history](https://www.w3.org/standards/history/yaml-ld-10/)). |
+| [W3C YAML-LD 1.0](https://www.w3.org/TR/yaml-ld-10/) | Conventions for serializing Linked Data as YAML, based on JSON-LD syntax, semantics, and APIs. | Working Draft on the Recommendation track ([history](https://www.w3.org/standards/history/yaml-ld-10/)). |
 | [:fontawesome-brands-github: `OBOFoundry/OBOFoundry.github.io`](https://github.com/OBOFoundry/OBOFoundry.github.io) | Calls its ontology metadata YAML-LD and describes compiling it to RDF/OWL with a generic translator and project context. | Project usage for ontology metadata. |
 | [:fontawesome-brands-github: `metanorma/iso-ics-codes`](https://github.com/metanorma/iso-ics-codes) | Calls its JSON-LD-based YAML model syntax YAML-LD. | Project usage for machine-readable ICS code data. |
 | [ACCORD BCRL](https://docs.accordproject.eu/process/) | Represents digitized building regulations as instances of the AEC3PO ontology, conventionally in YAML-LD; it also describes conversion to JSON-LD and Turtle. | Domain-specific project usage. |
