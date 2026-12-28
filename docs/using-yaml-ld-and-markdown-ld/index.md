@@ -1,11 +1,10 @@
 ---
 title: What do YAML-LD and Markdown-LD mean?
 description: Distinguish the W3C YAML-LD draft, project uses of YAML-LD, and Markdown-LD formats and conventions.
-date: "2026-11-10"
 hide: [toc]
 ---
 
-# What do YAML-LD and Markdown-LD mean? <small>November 10, 2026</small>
+# What do YAML-LD and Markdown-LD mean?
 
 In [“The more formats lead to RDF, the better”](/rdf-syntaxes/), I argued that widely used data formats benefit from well-specified RDF syntaxes. YAML-LD is one of them. The name “Markdown-LD,” however, is used for more than one project format and convention.
 
