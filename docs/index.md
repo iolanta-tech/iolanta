@@ -5,10 +5,19 @@ hide: [toc]
 
 # Iolanta
 
-Notes on knowledge graphs and agency: how people and software use what they know to decide and act.
+I am Anatoly Scherbakov. My personal site and CV are at [yeti.sh](https://yeti.sh).
 
-A knowledge graph writes knowledge down so that both people and programs can read it. Agency is what comes after: choosing what to do, doing it, and learning from the result. The notes here are about how the first can help with the second.
+This site is my lab, and a hub for my projects, around:
 
-They fall into four groups. [Shared meaning](/shared-meaning/) is about describing things so that others understand them the same way. [Decisions and agents](/decisions/) is about how people and AI agents choose, and what that costs. [Linked Data in practice](/linked-data/) is about formats and tools. [Evidence and trust](/evidence/) is about statements that can be traced and checked.
+* agency,
+* [knowledge graphs](/shared-meaning/),
+* [decision making](/decisions/),
+* and related stuff, like [Linked Data tools](/linked-data/) and [evidence](/evidence/).
 
-I am Anatoly Scherbakov. My CV and notes on other subjects are at [yeti.sh](https://yeti.sh).
+## Why Iolanta?
+
+Iolanta is the heroine of [Tchaikovsky's opera](https://en.wikipedia.org/wiki/Iolanta). She is blind from birth, and nobody has told her. When a stranger asks her for a red rose, she gives him a white one, twice: she does not know what it means for a rose to be red.
+
+By the end she gains not only sight, but also understanding of the world around her.
+
+We are here for the quest of understanding.
