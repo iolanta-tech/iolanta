@@ -52,7 +52,7 @@ Here is a small RDF graph in :material-turtle: [Turtle](https://www.w3.org/TR/tu
 The graph looks like this:
 
 ```mermaid
-{{ (docs / 'blog/2026-03-15-more-rdf-mappings/example.ttl') | as('mermaid') }}
+--8<-- "docs/blog/2026-03-15-more-rdf-mappings/example.mmd"
 ```
 
 Turtle is the default format of examples in RDF specifications, but it is not the only one.
