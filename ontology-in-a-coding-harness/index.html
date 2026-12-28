@@ -13,10 +13,6 @@
         <link rel="canonical" href="https://iolanta.tech/ontology-in-a-coding-harness/">
       
       
-        <link rel="prev" href="../semantic-backbones/">
-      
-      
-        <link rel="next" href="../remote-contexts-considered-harmful/">
       
       
         
@@ -263,124 +259,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../semantic-backbones/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Semantic backbones
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    An ontology inside a coding harness
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../remote-contexts-considered-harmful/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Remote contexts considered harmful
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../second-opinion-cost/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    What does a second opinion cost?
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../projects/" class="md-nav__link">
         
   
@@ -450,7 +328,7 @@
 
 <h1 id="an-ontology-inside-a-coding-harness">An ontology inside a coding harness</h1>
 <p>A user story, an architecture decision, a linter rule and a test usually live in separate places, and only people remember how they are related. What if a coding agent could query those relations?</p>
-<p><a href="https://yeti.sh/software-development-backbone/slides/">The slides</a> work through one invented example, an invoice export. The story and the decision are written as Markdown with YAML-LD in the frontmatter. The decision establishes a boundary between layers of the code, and a linter reads that boundary from the graph and checks it.</p>
+<p><a href="https://yeti.sh/software-development-backbone/slides/">The slides</a> work through one invented example, an invoice export. The story and the decision are written as <a href="https://commonmark.org/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.27 19.385H1.73A1.73 1.73 0 0 1 0 17.655V6.345a1.73 1.73 0 0 1 1.73-1.73h20.54A1.73 1.73 0 0 1 24 6.345v11.308a1.73 1.73 0 0 1-1.73 1.731zM5.769 15.923v-4.5l2.308 2.885 2.307-2.885v4.5h2.308V8.078h-2.308l-2.307 2.885-2.308-2.885H3.46v7.847zM21.232 12h-2.309V8.077h-2.307V12h-2.308l3.461 4.039z"/></svg></span> Markdown</a> with <a href="https://www.w3.org/TR/yaml-ld-10/"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m0 .97 4.111 6.453v4.09h2.638v-4.09L11.053.969H8.214L5.58 5.125 2.965.969Zm12.093.024-4.47 10.544h2.114l.97-2.345h4.775l.804 2.345h2.26L14.255.994Zm1.133 2.225 1.463 3.87h-3.096zm3.06 9.475v10.29H24v-2.199h-5.454v-8.091zm-12.175.002v10.335h2.217v-7.129l2.32 4.792h1.746l2.4-4.96v7.295h2.127V12.696h-2.904L9.44 17.37l-2.455-4.674Z"/></svg></span> YAML-LD</a> in the frontmatter. Together these statements form a graph, the ontology of the example. The decision establishes a boundary between layers of the code, and a linter reads that boundary from the graph and checks it.</p>
 <p>The talk was prepared for the Semantic Backbone Council, October 22, 2026.</p>
 <script type="application/ld+json">
 []
