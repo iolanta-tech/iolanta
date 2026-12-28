@@ -18,7 +18,7 @@ The following diagram portrays a knowledge graph describing what YAML-LD is:
 
 <div class="grid" markdown>
 ```mermaid
---8<-- "docs/notes/nanopublish/yaml-ld.mmd"
+--8<-- "docs/nanopublish/yaml-ld.mmd"
 ```
 
 <div markdown>
@@ -79,7 +79,7 @@ iolanta yaml-ld.yamlld
 <div class="grid" markdown>
 <div markdown>
 ```shell title="yaml-ld.yamlld"
---8<-- "docs/notes/nanopublish/0.yamlld"
+--8<-- "docs/nanopublish/0.yamlld"
 ```
 
 As you can see on the right, Iolanta has certain difficulties visualizing this document. Well, that's because there is nothing to visualize. The line starting from `#` is a comment in YAML, it is only written for a human reader; computer ignores it entirely.
@@ -99,7 +99,7 @@ For YAML-LD, we can use the address of the current YAML-LD [specification draft]
 <div class="grid" markdown>
 <div markdown>
 ```shell title="yaml-ld.yamlld"
---8<-- "docs/notes/nanopublish/with-id.yamlld"
+--8<-- "docs/nanopublish/with-id.yamlld"
 ```
 
 Here, `@id` is a keyword that *`id`entifies* the thing we are going to talk about.
@@ -131,7 +131,7 @@ This degenerated form of a graph is still a graph, mathematically speaking, but 
 
 
 ```yaml title="yaml-ld.yamlld" hl_lines="3 6"
---8<-- "docs/notes/nanopublish/with-label.yamlld"
+--8<-- "docs/nanopublish/with-label.yamlld"
 ```
 
 And it works!
@@ -189,7 +189,7 @@ No, not really. Let's define a *context*.
 <div markdown>
 
 ```yaml title="yaml-ld.yamlld" hl_lines="2 5"
---8<-- "docs/notes/nanopublish/with-context.yamlld"
+--8<-- "docs/nanopublish/with-context.yamlld"
 ```
 
 Context is the part of the document where we describe how to interpret this document as a Knowledge Graph. In this example, we introduce a shortcut, `rdfs`, which stands for RDFS ontology. In the body of the document we can refer to that ontology using that shorthand.
@@ -210,7 +210,7 @@ Context is the part of the document where we describe how to interpret this docu
 <div class="grid" markdown>
 <div markdown>
 ```yaml title="yaml-ld.yamlld" hl_lines="2 5"
---8<-- "docs/notes/nanopublish/with-convenience-context.yamlld"
+--8<-- "docs/nanopublish/with-convenience-context.yamlld"
 ```
 Here we import a context which remaps `@id` to `$id`, which does not have to be quoted in YAML.
 </div>
@@ -226,7 +226,7 @@ Here we import a context which remaps `@id` to `$id`, which does not have to be 
 With the examples we've looked through, you will easily read the following YAML-LD statement.
 
 ```yaml title="yaml-ld.yamlld"
---8<-- "docs/notes/nanopublish/yaml-ld.yamlld"
+--8<-- "docs/nanopublish/yaml-ld.yamlld"
 ```
 
 At any rate, Iolanta is always ready to help by visualizing it. Each of the links is clickable,
@@ -251,7 +251,7 @@ pyld expand yaml-ld.yamlld | np create --output-format json-ld from-assertion --
 Let's preview the nanopublication.
 
 ```json title="np.yaml-ld.jsonld"
---8<-- "docs/notes/nanopublish/np.yaml-ld.jsonld::10"
+--8<-- "docs/nanopublish/np.yaml-ld.jsonld::10"
 ```
 
 Check it out as:
