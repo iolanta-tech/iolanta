@@ -1,0 +1,6 @@
+SELECT ?iri ?label ?comment WHERE {
+  ?iri rdfs:label ?label .
+  OPTIONAL { ?iri rdfs:comment ?comment }
+}
+ORDER BY ?label ?comment
+LIMIT 1
