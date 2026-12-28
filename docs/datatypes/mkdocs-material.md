@@ -14,4 +14,4 @@ rdfs:comment: >
   specific to the Material for MkDocs theme.
 ---
 
-{{ URIRef("https://iolanta.tech/datatypes/mkdocs-material") | as('mkdocs-material') }}
+{{ datatype("https://iolanta.tech/datatypes/mkdocs-material") }}
