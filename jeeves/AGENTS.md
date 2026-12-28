@@ -30,4 +30,4 @@ def build_docs():
 
 **J06.** MkDocs snippet-included Mermaid diagrams (`.mmd` files pulled in via `--8<--`) are registered in `DOCS_MERMAID_ARTIFACTS` in `jeeves/__init__.py`. Regenerate them with `j generate-docs-mermaid`. When adding a new snippet-included diagram, add its source/target pair to that registry.
 
-**J07.** `j generate-remote-contexts-considered-harmful-artifacts` regenerates pyld tab outputs for that blog post only. Mermaid for that post is covered by `j generate-docs-mermaid`.
+**J07.** `j generate-remote-contexts-considered-harmful-artifacts` regenerates the pyld output for that note, and all Mermaid diagrams.
