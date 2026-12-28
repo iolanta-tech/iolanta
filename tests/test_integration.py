@@ -235,7 +235,7 @@ def test_yaml_ld_spec_namespace_prefixes(yaml_ld_spec_url: URL):
     assert "preferredNamespacePrefix" in svg
 
 
-NANOPUBLISH_DIRECTORY = Path(__file__).parent.parent / "docs/notes/nanopublish"
+NANOPUBLISH_DIRECTORY = Path(__file__).parent.parent / "docs/nanopublish"
 
 
 @pytest.mark.parametrize(
