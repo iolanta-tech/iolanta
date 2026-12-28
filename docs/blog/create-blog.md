@@ -16,6 +16,8 @@ Over the development of the project, we need to track:
 
 Post all of that into [Blog](/blog/) with appropriate tags.
 
+Use descriptive, date-free filenames for blog posts. Keep publication dates in frontmatter.
+
 ## Consequences
 
 * There will be no question where, among multiple sections of the site, to post new documents;
