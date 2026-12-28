@@ -18,7 +18,7 @@ The following diagram portrays a knowledge graph describing what YAML-LD is:
 
 <div class="grid" markdown>
 ```mermaid
-{{ (docs / 'howto/nanopublish/yaml-ld.yamlld') | as('mermaid') }}
+--8<-- "docs/howto/nanopublish/yaml-ld.mmd"
 ```
 
 <div markdown>
