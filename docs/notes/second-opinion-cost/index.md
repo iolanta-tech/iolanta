@@ -9,7 +9,7 @@ hide: [toc]
 
 An AI agent does not have to do all the thinking itself. A cheaper model can do the work and ask a stronger one for advice when it gets stuck.
 
-[Reasoning is expensive](/notes/rational-decisions/), and that is why rationality is bounded. Asking for advice looks like a way to stretch the bounds: pay for the strong mind only at the hard moments. But an adviser has to understand the situation first. What does it get to read, and what does that cost?
+Reasoning is expensive, and that is why rationality is bounded. Asking for advice looks like a way to stretch the bounds: pay for the strong mind only at the hard moments. But an adviser has to understand the situation first. What does it get to read, and what does that cost?
 
 ## I assumed it was a short question
 
