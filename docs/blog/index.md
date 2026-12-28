@@ -1,11 +1,12 @@
 ---
 exclude_from_blog: true
-title: Blog
+title: Iolanta browser decisions
 hide:
-    - navigation
     - toc
 ---
 
-# :material-message-text: Blog
+# Iolanta browser: design decisions
+
+How the [Iolanta browser](/browser/) came to work the way it does.
 
 {{ blog_content }}
