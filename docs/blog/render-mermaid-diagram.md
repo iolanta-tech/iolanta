@@ -84,5 +84,5 @@ If we are going to do any customization of the diagram, we will do that in YAML-
 ## Example
 
 ```mermaid
---8<-- "docs/howto/nanopublish/yaml-ld.mmd"
+--8<-- "docs/notes/nanopublish/yaml-ld.mmd"
 ```
