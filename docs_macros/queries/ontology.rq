@@ -1,0 +1,26 @@
+PREFIX iolanta: <https://iolanta.tech/>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX vs: <https://www.w3.org/2003/06/sw-vocab-status/ns#>
+
+SELECT
+  ?iri ?uri ?group
+  (MIN(?any_group_title) AS ?group_title)
+  (MIN(?any_label) AS ?label)
+  (MIN(?any_comment) AS ?comment)
+  (MIN(?any_icon) AS ?icon)
+WHERE {
+  ?uri rdfs:isDefinedBy ?iri .
+  FILTER(?uri != ?iri)
+  FILTER NOT EXISTS { ?uri vs:term_status "archaic" }
+
+  OPTIONAL {
+    ?uri rdf:type ?group .
+    ?iri vann:termGroup ?group .
+    OPTIONAL { ?group rdfs:label ?any_group_title }
+  }
+  OPTIONAL { ?uri rdfs:label ?any_label }
+  OPTIONAL { ?uri rdfs:comment ?any_comment }
+  OPTIONAL { ?uri iolanta:icon ?any_icon FILTER(isLiteral(?any_icon)) }
+}
+GROUP BY ?iri ?uri ?group
+ORDER BY (!BOUND(?group)) ?group ?uri
