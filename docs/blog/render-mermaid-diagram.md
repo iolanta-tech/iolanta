@@ -7,6 +7,9 @@ tags: [decision]
 
 # Render Mermaid diagram in MkDocs using `…|as('mermaid')` filter
 
+!!! warning "Superseded on December 28, 2026"
+    This site no longer renders diagrams through Iolanta during the MkDocs build, so the `as` filter is not available in its pages. Pages include `.mmd` files that the `iolanta` command generates; see [how to include a roadmap](/roadmap/#in-mkdocs) for an example. The filter remains available in [`iolanta --render-template`](/reference/render-template-macros-and-variables/).
+
 ## Context
 
 We have a YAML-LD file, called `yaml-ld.yamlld`, in our Mkdocs directory. We need to render it as a Mermaid diagram and insert into a page using `mkdocs-macros-plugin`. What syntax should we use?
@@ -81,5 +84,5 @@ If we are going to do any customization of the diagram, we will do that in YAML-
 ## Example
 
 ```mermaid
-{{ (docs / 'howto/nanopublish/yaml-ld.yamlld') | as('mermaid') }}
+--8<-- "docs/howto/nanopublish/yaml-ld.mmd"
 ```
