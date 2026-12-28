@@ -1,0 +1,12 @@
+SELECT ?iri ?relation ?uri (MIN(?any_label) AS ?label) WHERE {
+  {
+    ?iri rdf:type ?uri .
+    BIND("type" AS ?relation)
+  } UNION {
+    ?iri rdfs:subClassOf ?uri .
+    BIND("superclass" AS ?relation)
+  }
+  OPTIONAL { ?uri rdfs:label ?any_label }
+}
+GROUP BY ?iri ?relation ?uri
+ORDER BY ?relation ?uri
