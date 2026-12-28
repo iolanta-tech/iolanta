@@ -243,6 +243,10 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon.mmd",
     ),
     DocsMermaidArtifact(
+        _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-spoofed.yamlld",
+        _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-spoofed.mmd",
+    ),
+    DocsMermaidArtifact(
         _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-inline-context.yamlld",
         _REMOTE_CONTEXTS_CONSIDERED_HARMFUL_DIR / "john-lennon-inline-context.mmd",
     ),
@@ -255,18 +259,49 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _REPO_ROOT / "docs/roadmap/roadmap.mmd",
         _ROADMAP_MERMAID,
     ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/blog/2026-03-15-more-rdf-mappings/example.ttl",
+        _REPO_ROOT / "docs/blog/2026-03-15-more-rdf-mappings/example.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/facet.yamlld",
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/facet.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/matches.yamlld",
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/matches.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/output-datatype.yamlld",
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/output-datatype.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/outputs.yamlld",
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/outputs.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/sparql-text.yamlld",
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/sparql-text.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "iolanta/mermaid/mermaid.yamlld",
+        _REPO_ROOT / "docs/blog/knowledge-graph-assignment/mermaid.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/howto/nanopublish/yaml-ld.yamlld",
+        _REPO_ROOT / "docs/howto/nanopublish/yaml-ld.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/mermaid/example.yamlld",
+        _REPO_ROOT / "docs/mermaid/example.mmd",
+    ),
 )
 
 
 def generate_docs_mermaid():
     """Regenerate all committed `.mmd` files included by MkDocs snippets.
 
-    Artifacts:
-    - docs/mermaid/rdf-example.mmd (from rdf-example.yamlld, mermaid/rdf)
-    - docs/blog/remote-contexts-considered-harmful/john-lennon.mmd
-    - docs/blog/remote-contexts-considered-harmful/john-lennon-inline-context.mmd
-    - docs/blog/remote-contexts-considered-harmful/index.mmd
-    - docs/roadmap/roadmap.mmd (from iolanta-development-roadmap.yamlld)
+    `DOCS_MERMAID_ARTIFACTS` lists the sources and targets.
     """
     with ThreadPoolExecutor() as executor:
         futures = (
