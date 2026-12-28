@@ -4,7 +4,6 @@ title: "Knowledge Graph Design: Building Something Real"
 subtitle: "Reflections on technical and business considerations in enterprise knowledge graphs"
 exclude_from_blog: true
 hide:
-  - navigation
   - toc
 ---
 
