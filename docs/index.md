@@ -7,7 +7,7 @@ hide: [toc]
 
 I am Anatoly Scherbakov. My personal site and CV are at [yeti.sh](https://yeti.sh).
 
-This site is my lab, and a hub for my [projects](/projects/), around:
+This site is my lab and a hub for my [projects](projects.md) around:
 
 * agency,
 * knowledge graphs,
