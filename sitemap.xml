@@ -53,19 +53,11 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/blog/communication-directions/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://iolanta.tech/blog/create-blog/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://iolanta.tech/blog/custom-rdflib-graph/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/deagentize-social-networks/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -101,14 +93,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/blog/knowledge-base-evolution/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/ld-is-about-speed/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://iolanta.tech/blog/p-for-provenance/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -125,19 +109,11 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/blog/rational-decisions/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://iolanta.tech/blog/rdflib-sparql-loader-architecture/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
          <loc>https://iolanta.tech/blog/render-mermaid-diagram/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/social-media-impeding-rationality/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -161,30 +137,6 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/blog/2025-01-21-nanopublications/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/2025-01-21-nanopublications/slides/LICENSE/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/2025-01-21-nanopublications/slides/shower/themes/material/LICENSE/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/2025-01-21-nanopublications/slides/shower/themes/ribbon/LICENSE/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/2025-03-15.writing-a-nanopublication/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/blog/2026-03-15-more-rdf-mappings/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
          <loc>https://iolanta.tech/blog/download-data-while-executing-sparql/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -205,7 +157,7 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/blog/remote-contexts-considered-harmful/</loc>
+         <loc>https://iolanta.tech/browser/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -229,7 +181,15 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/howto/</loc>
+         <loc>https://iolanta.tech/decisions/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/evidence/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/evidence/projects/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -238,14 +198,6 @@
     </url>
     <url>
          <loc>https://iolanta.tech/howto/asteroid-mr-spock/statement/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/howto/create-plugin/</loc>
-         <lastmod>2026-12-28</lastmod>
-    </url>
-    <url>
-         <loc>https://iolanta.tech/howto/nanopublish/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -261,6 +213,14 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
+         <loc>https://iolanta.tech/linked-data/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/linked-data/projects/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
          <loc>https://iolanta.tech/mermaid/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
@@ -269,7 +229,55 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/plugins/</loc>
+         <loc>https://iolanta.tech/notes/evolution-as-multilevel-learning/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/ontology-in-a-coding-harness/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/rational-decisions/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/semantic-backbones/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/task-dependencies/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/more-rdf-mappings/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/nanopublications-session/slides/LICENSE/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/nanopublications-session/slides/shower/themes/material/LICENSE/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/nanopublications-session/slides/shower/themes/ribbon/LICENSE/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/nanopublish/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/remote-contexts-considered-harmful/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/second-opinion-cost/</loc>
+         <lastmod>2026-12-28</lastmod>
+    </url>
+    <url>
+         <loc>https://iolanta.tech/notes/using-yaml-ld-and-markdown-ld/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
@@ -337,11 +345,11 @@
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/usecases/choose-project-dependency/github-only/</loc>
+         <loc>https://iolanta.tech/shared-meaning/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
     <url>
-         <loc>https://iolanta.tech/usecases/choose-project-dependency/use-chatgpt/</loc>
+         <loc>https://iolanta.tech/shared-meaning/projects/</loc>
          <lastmod>2026-12-28</lastmod>
     </url>
 </urlset>
