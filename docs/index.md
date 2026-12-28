@@ -1,121 +1,14 @@
 ---
-$id: iolanta
 title: Iolanta
-subtitle: Linked Data browser
-hide:
-    - navigation
-    - toc
+hide: [toc]
 ---
 
-<h1>
-    {{ page.meta.title }}
-    <small>
-        {{ page.meta.subtitle }}
-    </small>
-</h1>
+# Iolanta
 
-<div class="grid cards" markdown>
+Notes on knowledge graphs and agency: how people and software use what they know to decide and act.
 
--   :material-search-web: __Discover__
+A knowledge graph writes knowledge down so that both people and programs can read it. Agency is what comes after: choosing what to do, doing it, and learning from the result. The notes here are about how the first can help with the second.
 
--   :octicons-pencil-24: __Create__
+They fall into four groups. [Shared meaning](/shared-meaning/) is about describing things so that others understand them the same way. [Decisions and agents](/decisions/) is about how people and AI agents choose, and what that costs. [Linked Data in practice](/linked-data/) is about formats and tools. [Evidence and trust](/evidence/) is about statements that can be traced and checked.
 
--   :octicons-eye-24: __Visualize__
-
-</div>
-
-<div class="cover-container">
-  <img src="assets/cover.webp" alt="Linked Data Cover">
-  <div class="cover-title">Linked Data</div>
-</div>
-
-<h1 style="text-align: center; margin: 2em;" markdown>
-    :octicons-terminal-24: In the Terminal
-</h1>
-
-=== "Nanopublication"
-
-    ```shell
-    iolanta https://w3id.org/np/RA7OYmnx-3ln_AY233lElN01wSDJWDOXPz061Ah93EQ2I
-    ```
-    ![](screenshots/w3id.org.np.ra7oymnx-3ln_ay233leln01wsdjwdoxpz061ah93eq2i.svg)
-
-=== "ORCID Person Profile"
-
-    ```shell
-    iolanta https://orcid.org/0000-0002-1825-0097
-    ```
-    ![](screenshots/orcid.org.0000-0002-1825-0097.svg)
-
-=== "Ontology: RDF Schema"
-
-    ```shell
-    iolanta http://www.w3.org/2000/01/rdf-schema#
-    ```
-    ![](screenshots/rdfs.svg)
-
-=== "Term: `Person` from Friend of a Friend Ontology"
-
-    ```shell
-    iolanta https://xmlns.com/foaf/0.1/Person
-    ```
-    ![](screenshots/foaf.svg)
-
-
-
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    if (typeof jQuery === "undefined") {
-      console.error("jQuery is not loaded. Check mkdocs.yml script order.");
-      return;
-    }
-
-    $(document).ready(function(){
-      $('.carousel').slick({
-        dots: true,
-        infinite: true,
-        speed: 300,
-        slidesToShow: 1,
-        adaptiveHeight: true
-      });
-    });
-  });
-</script>
-
-<style>
-.cover-container {
-    position: relative;
-    text-align: center;
-    color: white;
-}
-
-.cover-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-.cover-title {
-    position: absolute;
-    top: 30%;
-    left: 10%;
-    transform: translate(-10%, -30%);
-    font-size: 4rem;
-    font-weight: bold;
-    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
-}
-</style>
-
-<div class="grid cards" markdown>
-
--   :material-language-python: __Install & try out!__
-
-    ---
-
-    ```shell
-    pip install iolanta
-    ```
-    ---
-
-    Feel free to [➕ create an issue](https://github.com/iolanta-tech/iolanta/issues/new)!
-</div>
+I am Anatoly Scherbakov. My CV and notes on other subjects are at [yeti.sh](https://yeti.sh).
