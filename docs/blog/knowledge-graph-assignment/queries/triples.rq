@@ -1,0 +1,4 @@
+SELECT ?s ?p (REPLACE(STR(?object), "\\s+", " ") AS ?o) WHERE {
+  GRAPH <sparqld:docs/blog/knowledge-graph-assignment/facet.yamlld> { ?s ?p ?object }
+}
+ORDER BY ?p
