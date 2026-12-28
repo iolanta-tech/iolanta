@@ -134,7 +134,7 @@ def _load_example_graph(path: Path) -> frozenset:
 
 
 def verify_rdf_examples(
-    directory: Path = Path("docs/more-rdf-mappings"),
+    directory: Path = Path("docs/rdf-syntaxes"),
 ):
     """Verify that all RDF example files in a directory yield the same triples."""
     example_files = sorted(
@@ -252,8 +252,8 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
         _ROADMAP_MERMAID,
     ),
     DocsMermaidArtifact(
-        _REPO_ROOT / "docs/more-rdf-mappings/example.ttl",
-        _REPO_ROOT / "docs/more-rdf-mappings/example.mmd",
+        _REPO_ROOT / "docs/rdf-syntaxes/example.ttl",
+        _REPO_ROOT / "docs/rdf-syntaxes/example.mmd",
     ),
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/blog/knowledge-graph-assignment/facet.yamlld",
