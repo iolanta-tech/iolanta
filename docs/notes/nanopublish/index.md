@@ -268,6 +268,8 @@ Shall we consider this nanopublication fit for the world? I guess so.
 
 ## :material-rocket-launch: Publish!
 
+Try the test server first:
+
 ```shell
 np publish --test np.yaml-ld.jsonld
 ```
@@ -281,7 +283,7 @@ np publish --test np.yaml-ld.jsonld
 !!! info "Profile setup"
     If you haven't yet set up your profile, you will be prompted to do so. Follow the recommendations given by the tool.
 
-You can see your nanopub [published](https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs) now!
+You can see your nanopub [on the test server](https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs) now!
 
 [![](published.png)](https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs)
 
@@ -293,12 +295,18 @@ iolanta https://w3id.org/np/RAAnO3U0Lc56gbYHz5MZD440460c88Qfiz8cTfP58nvvs
 
 ![](/screenshots/w3id.org.np.raano3u0lc56gbyhz5mzd440460c88qfiz8ctfp58nvvs.svg)
 
+When you are happy with it, publish it for real, without `--test`:
+
+```shell
+np publish np.yaml-ld.jsonld
+```
+
 ## :material-ray-end: Conclusion
 
 Iolanta helps visualize the nanopublication which you are writing, it helps confirm that the URLs you use are indeed resolving to Linked Data, thus connecting your new nanopublication to the existing body of semantically expressed knowledge.
 
 This way, Iolanta might help avoid mistakes and make your nanopublication more readable.
 
-YAML-LD, which we used for examples in this tutorial, provices a concise and human friendly syntax for writing Knowledge Graphs.
+YAML-LD, which we used for examples in this tutorial, provides a concise and human friendly syntax for writing Knowledge Graphs.
 
 I hope these tools will help you in your nanopublication journey.
