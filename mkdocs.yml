@@ -53,8 +53,8 @@ nav:
       - shared-meaning/projects.md
   - Decisions and agents:
       - decisions/index.md
-      - What does a second opinion cost?: notes/second-opinion-cost/index.md
       - Make decisions rationally: notes/rational-decisions.md
+      - What does a second opinion cost?: notes/second-opinion-cost/index.md
       - notes/task-dependencies.md
       - notes/evolution-as-multilevel-learning.md
   - Linked Data in practice:
