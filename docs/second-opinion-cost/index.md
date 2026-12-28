@@ -1,11 +1,10 @@
 ---
 title: What does a second opinion cost?
 description: When one AI agent asks a stronger one for advice, the price depends on what the adviser has to read.
-date: "2026-12-28"
 hide: [toc]
 ---
 
-# What does a second opinion cost? <small>December 28, 2026</small>
+# What does a second opinion cost?
 
 An AI agent does not have to do all the thinking itself. A cheaper model can do the work and ask a stronger one for advice when it gets stuck.
 
