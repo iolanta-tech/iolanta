@@ -1,5 +1,5 @@
 ---
-hide: [toc, navigation]
+hide: [toc]
 ---
 
 # :octicons-book-24: Reference
