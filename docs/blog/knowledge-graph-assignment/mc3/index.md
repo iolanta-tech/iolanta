@@ -4,7 +4,6 @@ title: "Knowledge Graph Design: Advanced Techniques in Iolanta"
 subtitle: "Building with nuance - inference, reification, and advanced constructs"
 exclude_from_blog: true
 hide:
-  - navigation
   - toc
 ---
 
