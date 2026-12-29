@@ -1,0 +1,4 @@
+[submodule "submodules/tractatus"]
+	path = submodules/tractatus
+	url = https://github.com/iolanta-tech/tractatus.git
+	shallow = true
