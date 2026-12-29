@@ -55,7 +55,7 @@ def serve():
 
 
 def ci():
-    """Run pytest and save the results to artifacts directory."""
+    """Run pytest, then compare the mypy error count with master."""
     # flakeheaven.call(Path(__file__).parent)
 
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -66,7 +66,7 @@ def ci():
         cov_report="term-missing:skip-covered",
         cov="iolanta",
     ).tests(
-        _out=artifacts / "coverage.txt",
+        _fg=True,
     )
 
     output, pr_count = _mypy_errors_count()
