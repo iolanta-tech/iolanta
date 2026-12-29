@@ -543,16 +543,9 @@ class GlobalSPARQLProcessor(Processor):  # noqa: WPS338, WPS214
 
         try:
             document_graph = Graph().parse(namespace_document)
-        except HTTPError as http_error:
-            self.logger.warning(f"{namespace_document} | HTTP error: {http_error}")
-            return Loaded()
-        except ConnectionError as name_resolution_error:
-            self.logger.info(
-                "%s | name resolution error: %s",
-                namespace_document,
-                str(name_resolution_error),
-            )
-            return Loaded()
+        except OSError as network_error:
+            self.logger.warning(f"{namespace_document} | {network_error}")
+            return self._mark_as_failed(source_uri)
 
         quads = _namespace_document_quads(document_graph, source_uri)
         if quads:
@@ -627,22 +620,18 @@ class GlobalSPARQLProcessor(Processor):  # noqa: WPS338, WPS214
         if self._is_loaded(source_uri):
             return Skipped()
 
+        # DCMI term pages embed schema.org JSON-LD about the page, not about
+        #   the term. The term is described in the namespace RDF document.
+        if find_dcmi_namespace_document(source_uri) is not None:
+            return self._load_dcmi_namespace_document(source_uri)
+
         # FIXME This is definitely inefficient. However, python-yaml-ld caches
         #   the document, so the performance overhead is not super high.
         try:
             resolved_source = yaml_ld.load_document(source)["documentUrl"]
         except NotFound as not_found:
             self.logger.info(f"{not_found.path} | 404 Not Found")
-            dcmi_namespace_document = find_dcmi_namespace_document(source_uri)
-            if dcmi_namespace_document is not None:
-                self.logger.info(
-                    "Redirecting %s → namespace document %s",
-                    not_found.path,
-                    dcmi_namespace_document,
-                )
-                return self._load_dcmi_namespace_document(source_uri)
-
-            namespaces = [RDF, RDFS, OWL, FOAF, DC, VANN]
+            namespaces = [RDF, RDFS, OWL, FOAF, VANN]
 
             for namespace in namespaces:
                 if not_found.path.startswith(str(namespace)):
@@ -664,14 +653,6 @@ class GlobalSPARQLProcessor(Processor):  # noqa: WPS338, WPS214
             return Loaded()
 
         except (NoLinkedDataFoundInHTML, KeyError):
-            dcmi_namespace_document = find_dcmi_namespace_document(source_uri)
-            if dcmi_namespace_document is not None:
-                self.logger.info(
-                    "Redirecting %s → namespace document %s",
-                    source,
-                    dcmi_namespace_document,
-                )
-                return self._load_dcmi_namespace_document(source_uri)
             self.logger.info("%s | Failed to resolve linked data document", source)
             return self._mark_as_failed(source_uri)
         except Exception as err:
