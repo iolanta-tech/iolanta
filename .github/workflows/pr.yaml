@@ -1,6 +1,9 @@
 name: Unit tests
 
-on: [pull_request]
+on:
+  pull_request:
+  push:
+    branches: [master]
 
 jobs:
   test:
@@ -53,6 +56,8 @@ jobs:
 
   documentation:
     name: Build documentation
+    # On `master`, the deployment workflow builds the documentation.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
