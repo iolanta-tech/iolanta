@@ -18,7 +18,7 @@ LANGUAGE_FLAGS: dict[str, str] = {
     "ru": "🇷🇺",
     "sv": "🇸🇪",
     "tr": "🇹🇷",
-    "ua": "🇺🇦",
+    "uk": "🇺🇦",
     "zh": "🇨🇳",
 }
 
