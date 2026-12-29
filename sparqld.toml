@@ -3,6 +3,8 @@ directory = "."
 patterns = [
   "docs/**",
   "linked-data/**",
+  "submodules/tractatus/docs/editions/context.yamlld",
+  "submodules/tractatus/docs/editions/pears-mcguinness/en.yamlld",
   "iolanta/mermaid/mermaid.yamlld",
   "!docs/nanopublications-session/slides/**",
   "!docs/**/*.txt",
