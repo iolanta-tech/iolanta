@@ -1,0 +1,73 @@
+{
+  "observed": "2027-01-01",
+  "repositories": {
+    "AudioCommons/ac-ontology": {
+      "stars": 4,
+      "last_commit": "2023-02-08"
+    },
+    "aws-samples/sample-dot-ld-knowledge-graph-syntax": {
+      "stars": 27,
+      "last_commit": "2026-11-24"
+    },
+    "Congruentsys/yurtle": {
+      "stars": 0,
+      "last_commit": "2026-10-16"
+    },
+    "davay42/mdld-parse": {
+      "stars": 27,
+      "last_commit": "2026-12-31"
+    },
+    "hubgit/md-ld": {
+      "stars": 17,
+      "last_commit": "2015-04-04"
+    },
+    "iolanta-tech/sparqld": {
+      "stars": 16,
+      "last_commit": "2026-12-07"
+    },
+    "iunera/json-ld-markdown": {
+      "stars": 8,
+      "last_commit": "2025-06-05"
+    },
+    "kurtcagle/databook": {
+      "stars": 30,
+      "last_commit": "2027-01-01"
+    },
+    "lqdev/markdown-ld-kb": {
+      "stars": 1,
+      "last_commit": "2026-04-05"
+    },
+    "managedcode/markdown-ld-kb": {
+      "stars": 4,
+      "last_commit": "2026-11-03"
+    },
+    "metanorma/iso-ics-codes": {
+      "stars": 9,
+      "last_commit": "2023-01-12"
+    },
+    "nicholsn/lokf": {
+      "stars": 26,
+      "last_commit": "2026-12-24"
+    },
+    "OBOFoundry/OBOFoundry.github.io": {
+      "stars": 249,
+      "last_commit": "2026-12-01"
+    },
+    "open-knowledge-format/open-knowledge-format": {
+      "stars": 976,
+      "last_commit": "2026-12-09"
+    },
+    "ozekik/markdown-ld": {
+      "stars": 50,
+      "last_commit": "2026-07-07"
+    },
+    "tetherless-world/markdown-rdfa": {
+      "stars": 43,
+      "last_commit": "2019-04-22"
+    },
+    "The-Knowledge-Graph-Guys/vault-ld": {
+      "stars": 263,
+      "last_commit": "2026-07-15"
+    }
+  }
+}
