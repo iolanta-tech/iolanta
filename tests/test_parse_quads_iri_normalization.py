@@ -19,7 +19,7 @@ def test_iri_spaces_in_path_encoded_for_commons_file_path():
 
 
 def test_iri_percent_encoded_space_normalizes_consistently():
-    """Input with %20 decodes then re-encodes to the same stable URI."""
+    """Input with %20 gives the same URI as input with a space."""
     term = {
         "type": "IRI",
         "value": (
