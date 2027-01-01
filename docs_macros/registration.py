@@ -8,6 +8,7 @@ from mkdocs_macros.plugin import MacrosPlugin
 
 from docs_macros.colored_bytes import colored_bytes
 from docs_macros.github import github_repository
+from docs_macros.tractatus import TractatusMacros
 from docs_macros.vocabulary import VocabularyMacros
 
 PROJECT_DIRECTORY = Path(__file__).parent.parent
@@ -20,6 +21,10 @@ def define_env(env: MacrosPlugin) -> None:
     env.macro(vocabulary.ontology)
     env.macro(colored_bytes)
     env.macro(github_repository)
+    quotations = TractatusMacros(env.sparqld)
+    env.macro(quotations.tractatus)
+    env.macro(quotations.tractatus_text)
+    env.macro(quotations.tractatus_link)
     env.variables["docs"] = PROJECT_DIRECTORY / "docs"
 
 
