@@ -1,0 +1,5 @@
+PREFIX schema: <https://schema.org/>
+
+SELECT ?passage ?text WHERE {
+  ?passage schema:text ?text .
+}
