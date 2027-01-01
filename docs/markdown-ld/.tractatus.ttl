@@ -1,0 +1,5 @@
+@prefix schema: <https://schema.org/> .
+
+<https://example.org/tractatus> a schema:Book ;
+    schema:name "Tractatus Logico-Philosophicus" ;
+    schema:author <http://www.wikidata.org/entity/Q9391> .
