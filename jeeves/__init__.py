@@ -1,6 +1,7 @@
 # noqa: WPS412, WPS400
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from datetime import UTC, datetime
 import json
 import os
 from pathlib import Path
@@ -113,6 +114,40 @@ def master():
             }
         ),
     )
+
+
+_GITHUB_REPOSITORY_CALL = re.compile(r"github_repository\(['\"]([^'\"]+)['\"]\)")
+_GITHUB_CAPTURES = (
+    project_directory.parent / "docs_macros/github-repositories.json"
+)
+
+
+def capture_github_repositories():
+    """Save stars & last commit dates of repositories that the docs link to."""
+    names = {
+        name
+        for page in (project_directory.parent / "docs").rglob("*.md")
+        for name in _GITHUB_REPOSITORY_CALL.findall(page.read_text())
+    }
+    ordered_names = sorted(names, key=str.lower)
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        repositories = executor.map(_capture_github_repository, ordered_names)
+        captures = {
+            "observed": datetime.now(UTC).date().isoformat(),
+            "repositories": dict(zip(ordered_names, repositories, strict=True)),
+        }
+    _GITHUB_CAPTURES.write_text(f"{json.dumps(captures, indent=2)}\n")
+    console.print(f"[green]{len(names)} repositories captured[/green]")
+
+
+def _capture_github_repository(name: str) -> dict[str, int | str]:
+    """Read the stars & the last commit date on the default branch."""
+    repository = json.loads(str(gh.api(f"repos/{name}", _tty_out=False)))
+    last_commit = json.loads(str(gh.api(f"repos/{name}/commits/HEAD", _tty_out=False)))
+    return {
+        "stars": repository["stargazers_count"],
+        "last_commit": last_commit["commit"]["committer"]["date"][:10],
+    }
 
 
 _SUPPORTED_EXAMPLE_SUFFIXES = {".ttl", ".jsonld", ".rdf", ".yamlld"}
@@ -254,6 +289,10 @@ DOCS_MERMAID_ARTIFACTS: tuple[DocsMermaidArtifact, ...] = (
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/rdf-syntaxes/example.ttl",
         _REPO_ROOT / "docs/rdf-syntaxes/example.mmd",
+    ),
+    DocsMermaidArtifact(
+        _REPO_ROOT / "docs/markdown-ld/.tractatus.ttl",
+        _REPO_ROOT / "docs/markdown-ld/.tractatus.mmd",
     ),
     DocsMermaidArtifact(
         _REPO_ROOT / "docs/blog/knowledge-graph-assignment/facet.yamlld",
