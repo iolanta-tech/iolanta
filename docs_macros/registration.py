@@ -7,6 +7,7 @@ import yaml_ld
 from mkdocs_macros.plugin import MacrosPlugin
 
 from docs_macros.colored_bytes import colored_bytes
+from docs_macros.github import github_repository
 from docs_macros.vocabulary import VocabularyMacros
 
 PROJECT_DIRECTORY = Path(__file__).parent.parent
@@ -18,6 +19,7 @@ def define_env(env: MacrosPlugin) -> None:
     env.macro(vocabulary.datatype)
     env.macro(vocabulary.ontology)
     env.macro(colored_bytes)
+    env.macro(github_repository)
     env.variables["docs"] = PROJECT_DIRECTORY / "docs"
 
 
