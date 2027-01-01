@@ -1,10 +1,10 @@
 ---
-title: The more formats lead to RDF, the better
+title: The more RDF ⇒ the better
 description: RDF syntaxes based on different data formats do not compete with each other
 hide: [toc]
 ---
 
-# The more formats lead to RDF, the better
+# The more RDF ⇒ the better
 
 > **[6.5](https://tractatus.iolanta.tech/illustrated/#6.5)** For an answer which cannot be expressed the question too cannot be expressed.
 >
@@ -23,11 +23,41 @@ This post argues that such discussions may not be entirely productive.
 
 ## RDF
 
-**RDF** is a very simple data model. A graph is a set of [triples](https://www.w3.org/TR/rdf11-concepts/#section-triples), each made of a subject, a predicate and an object: "Alice knows Bob". Only three kinds of things can take part:
+**RDF** is a very simple data model. A graph is a set of [triples](https://www.w3.org/TR/rdf11-concepts/#section-triples), each made of a subject, a predicate and an object: "Alice knows Bob". In RDF 1.1, only three kinds of things can take part:
 
-- an [IRI](https://www.w3.org/TR/rdf11-concepts/#section-IRIs) names a thing, and looks like a web address;
-- a [literal](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal) is a value, such as a name or a date;
-- a [blank node](https://www.w3.org/TR/rdf11-concepts/#section-blank-nodes) stands for a thing without a name.
+<div class="grid cards" style="grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr))" markdown>
+
+-   :material-link-variant: __[IRI](https://www.w3.org/TR/rdf11-concepts/#section-IRIs)__
+
+    ---
+
+    Names a thing, and looks like a web address.
+
+-   :material-format-quote-close: __[Literal](https://www.w3.org/TR/rdf11-concepts/#section-Graph-Literal)__
+
+    ---
+
+    Holds a value, such as a name or a date.
+
+-   :material-circle-outline: __[Blank node](https://www.w3.org/TR/rdf11-concepts/#section-blank-nodes)__
+
+    ---
+
+    Stands for a thing without a name.
+
+</div>
+
+[RDF 1.2](https://www.w3.org/TR/rdf12-concepts/), not yet a Recommendation, adds a fourth:
+
+<div class="grid cards" style="grid-template-columns: 1fr" markdown>
+
+-   :material-code-parentheses: __[Triple term](https://www.w3.org/TR/rdf12-concepts/#section-triple-terms)__
+
+    ---
+
+    Is a triple used as the object of another triple.
+
+</div>
 
 With this toolset, RDF aims to convey knowledge about this Multiverse.
 
@@ -168,14 +198,18 @@ When the data already exists and was not written as RDF, a *mapping* converts it
 
 RDF syntaxes do not compete with each other — they extend the reach of RDF as a *lingua franca*. YAML-LD does not replace JSON-LD, and CBOR-LD replaces neither: each serves the systems which already use its format.
 
-Mathematically, an RDF syntax based on a data format *F* is a partial function from *D<sub>F</sub>*, the set of all documents in that format, each a sequence of bytes, to *G*, the set of all RDF graphs:
+Mathematically, an RDF syntax based on a data format *F* is a partial function from *D<sub>F</sub>*, the set of all documents in that format, to *R*, the set of all [RDF datasets](https://www.w3.org/TR/rdf11-concepts/#section-dataset). A dataset is a default graph and any number of named graphs, so a single graph is a dataset too:
 
-*f<sub>F</sub>* : *D<sub>F</sub>* ⇀ *G*
+*f<sub>F</sub>* : *D<sub>F</sub>* ⇀ *R*
 {: style="text-align: center; font-size: 1.3em" }
 
-It is partial because, for example, not every YAML document is valid YAML-LD. Ideally, it is also *onto*: every RDF graph can be written in the format. JSON-LD [achieves this](https://www.w3.org/TR/json-ld11/#relationship-to-rdf); RDF/XML does not. With R2RML or RML, you write such a function yourself, for the data you already have.
+It is partial because, for example, not every YAML document is valid YAML-LD. The result can also depend on more than the document: on its base IRI, and on the remote contexts which it loads.
 
-Such functions start from different sets and arrive at the same one, so defining one takes nothing away from another. Together, they save work: direct conversion between 10 formats takes 90 converters, one for each pair & direction, while conversion through RDF takes 20, a reader and a writer for each format.
+Ideally, the function is also *onto*: every dataset can be written in the format. JSON-LD [achieves this](https://www.w3.org/TR/json-ld11/#relationship-to-rdf) for RDF 1.1, but has no triple terms. RDF/XML cannot write even every RDF 1.1 graph.
+
+A mapping in R2RML or RML is narrower: it converts one particular data source, not every document in a format.
+
+The functions of different syntaxes start from different sets and arrive at the same one, so defining one takes nothing away from another. Together, they save work: direct conversion between 10 syntaxes takes 90 converters, one for each pair & direction, while conversion through RDF takes 20, a reader and a writer for each syntax. What remains is to agree on the vocabulary: RDF does not know that `name` in one source means `label` in another.
 
 TOML and BSON could have RDF syntaxes of their own on the same terms. Not every format needs one, but the more widely-used formats have a well-specified RDF syntax, the better.
 
