@@ -1,0 +1,16 @@
+graph LR
+  https___example_org_tractatus("Tractatus Logico-Philosophicus")
+  click https___example_org_tractatus "https://example.org/tractatus"
+  https___schema_org_Book("Book")
+  click https___schema_org_Book "https://schema.org/Book"
+  http___www_wikidata_org_entity_Q9391("Ludwig Wittgenstein")
+  click http___www_wikidata_org_entity_Q9391 "http://www.wikidata.org/entity/Q9391"
+  https___example_org_tractatus --- Edge_c6dd35e0cc73(["∈ type"])--> https___schema_org_Book
+  click Edge_c6dd35e0cc73 "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+  https___example_org_tractatus --- Edge_0d06cef9b65d(["author"])--> http___www_wikidata_org_entity_Q9391
+  click Edge_0d06cef9b65d "https://schema.org/author"
+  classDef predicate fill:#1f2233,stroke:transparent,color:#f8fafc,stroke-width:0px;
+  classDef hidden fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  classDef nanopubdot fill:#0f172a,stroke:#0f172a,color:transparent,stroke-width:2px;
+  classDef transparent fill:transparent,stroke:transparent,color:transparent,stroke-width:0px;
+  class Edge_c6dd35e0cc73,Edge_0d06cef9b65d predicate
