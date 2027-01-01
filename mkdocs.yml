@@ -45,9 +45,10 @@ hooks:
 
 nav:
   - Home: index.md
-  - rdf-syntaxes/index.md
-  - yaml-ld/index.md
-  - markdown-ld/index.md
+  - RDF Syntaxes:
+      - rdf-syntaxes/index.md
+      - yaml-ld/index.md
+      - markdown-ld/index.md
   - projects.md
 
 plugins:
